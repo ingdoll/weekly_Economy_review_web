@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>일간 금융시장 브리프 (2026-12-21 (월)) · 코스피 +2.72%·나스닥 25,000 돌파</title>
+    <style>
+        @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body {
+            margin: 0;
+            padding: 0;
+            background: #f4f5f7;
+            color: #0f172a;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+        .wrap {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 26px 18px 44px;
+        }
+        .masthead {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            padding: 4px 2px 16px;
+            border-bottom: 2px solid #0f172a;
+            margin-bottom: 16px;
+        }
+        .kicker {
+            font-size: 10.5px;
+            font-weight: 800;
+            letter-spacing: 1.1px;
+            color: #475569;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+        h1 {
+            margin: 0;
+            font-size: clamp(22px, 3.2vw, 26px);
+            font-weight: 800;
+            letter-spacing: -0.6px;
+            line-height: 1.2;
+        }
+        .meta {
+            margin-top: 5px;
+            font-size: 12.5px;
+            color: #64748b;
+            font-weight: 500;
+            font-variant-numeric: tabular-nums;
+        }
+        .head-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .nav-link {
+            font-size: 12px;
+            font-weight: 700;
+            color: #0f172a;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 6px 11px;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .nav-link:hover {
+            background: #0f172a;
+            color: #ffffff;
+            border-color: #0f172a;
+        }
+        .archive-select {
+            appearance: none;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 6px 26px 6px 10px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            color: #0f172a;
+            cursor: pointer;
+            font-variant-numeric: tabular-nums;
+            background-image: linear-gradient(45deg, transparent 50%, #475569 50%), linear-gradient(135deg, #475569 50%, transparent 50%);
+            background-position: calc(100% - 13px) 50%, calc(100% - 8px) 50%;
+            background-size: 4.5px 4.5px, 4.5px 4.5px;
+            background-repeat: no-repeat;
+        }
+        .card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 20px 24px;
+            margin-bottom: 16px;
+            box-shadow: 0 8px 24px -14px rgba(15, 23, 42, 0.08);
+        }
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 14px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 12px;
+            letter-spacing: -0.2px;
+        }
+        .card-title svg {
+            width: 16px;
+            height: 16px;
+            color: #2563eb;
+            flex-shrink: 0;
+        }
+        .bullets {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            font-size: 14.5px;
+            color: #334155;
+        }
+        .bullets li {
+            position: relative;
+            padding-left: 16px;
+            margin-bottom: 9px;
+            word-break: keep-all;
+        }
+        .bullets li:last-child { margin-bottom: 0; }
+        .bullets li::before {
+            content: '';
+            position: absolute;
+            left: 2px;
+            top: 10px;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #0f172a;
+        }
+        .card b, .takeaway-body b, .focus-text b {
+            color: #0f172a;
+            font-weight: 800;
+            border-bottom: 2px solid #cbd5e1;
+            padding: 0 1px;
+        }
+        .tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            color: #0f172a;
+            background: #f1f5f9;
+            padding: 1px 6px;
+            border-radius: 5px;
+            margin-right: 6px;
+        }
+        .takeaway-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #0f172a;
+            border-radius: 14px;
+            padding: 15px 20px;
+            margin-bottom: 16px;
+        }
+        .takeaway-kicker {
+            font-size: 10.5px;
+            font-weight: 800;
+            letter-spacing: 0.7px;
+            color: #475569;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .takeaway-kicker svg {
+            width: 14px;
+            height: 14px;
+            color: #0f172a;
+        }
+        .takeaway-body {
+            font-size: 14.3px;
+            color: #1e293b;
+            line-height: 1.65;
+            word-break: keep-all;
+            margin: 0;
+        }
+        .img-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 16px;
+            box-shadow: 0 8px 24px -14px rgba(15, 23, 42, 0.08);
+        }
+        .img-card img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+        .focus-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .focus-item {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-top: 3px solid var(--acc, #0f172a);
+            border-radius: 12px;
+            padding: 13px 14px;
+            min-width: 0;
+        }
+        .focus-label {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--acc, #475569);
+            letter-spacing: 0.2px;
+            margin-bottom: 5px;
+        }
+        .focus-text {
+            font-size: 12.9px;
+            color: #334155;
+            line-height: 1.55;
+            word-break: keep-all;
+        }
+        .foot {
+            font-size: 11.5px;
+            color: #94a3b8;
+            padding: 8px 2px 0;
+            border-top: 1px solid #e2e8f0;
+            line-height: 1.65;
+        }
+        @media (max-width: 640px) {
+            .wrap { padding: 18px 14px 32px; }
+            .focus-grid { grid-template-columns: 1fr; }
+            .card { padding: 18px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <header class="masthead">
+            <div>
+                <div class="kicker">Daily Market Brief</div>
+                <h1>일간 금융시장 브리프 · 코스피 +2.72%·나스닥 25,000 돌파</h1>
+                <div class="meta">2026-12-21 (월) 마감 기준 · 2026-12-22 12:52 KST</div>
+            </div>
+            <div class="head-actions">
+                
+                <select id="daily-archive-select" class="archive-select" aria-label="지난 일간 브리프 이동">
+                    
+                    <option value="2026-12-21" selected>2026-12-21</option>
+                    
+                    <option value="2026-12-18" >2026-12-18</option>
+                    
+                </select>
+                
+                <a class="nav-link" href="../index.html">주간 리포트</a>
+            </div>
+        </header>
+
+        <section class="card">
+            <div class="card-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="2.5 12 7 12 10 5 14 19 17 12 21.5 12"/></svg>
+                핵심 3줄 요약
+            </div>
+            <ul class="bullets">
+                
+                <li><span class="tag">증시</span><b>뉴욕 증시</b>가 성탄절 단축 주간 첫 거래일에도 4거래일 연속 상승하며 <b>NASDAQ</b>(25,017.28, +0.52%)이 25,000선을 회복했고 <b>S&P 500</b>(+0.66%)·<b>Dow</b>(+0.45%)도 동반 강세를 보였습니다. 알파벳(+2.7%)·GM(나스닥100 편입, +7%대)이 지수를 밀어 올린 반면, 미 상원의 대중 칩 수출통제 강화 법안 추진과 미 10년물 국채금리 5.0%대 상승이 상단을 제한했습니다.</li>
+                
+                <li><span class="tag">국내·환율</span><b>KOSPI</b>(5,290.34, +2.72%)는 12월 1~20일 역대 최대 수출(전년비 +83.5%)과 로봇·CES 2027 기대감에 따른 현대차 급등(+15%대), 삼성전자(+4.21%) 강세로 장중 5,300선을 되찾았습니다. 외국인이 12거래일 연속 순매도(-4,210억 원)를 이어갔지만 기관(+1조 2,962억 원)이 물량을 흡수했고, <b>원/달러 환율</b>은 1,332.20원(-0.88%, UTC 15m 기준)으로 내려왔습니다.</li>
+                
+                <li><span class="tag">심리·코인</span>연휴 거래량 축소 속 <b>VIX</b>는 17.00(-2.24%)로 진정됐으나 공포·탐욕 지수는 40.14(-9.76%)로 공포 구간에 머물렀습니다. <b>비트코인</b>은 주말 47,000달러 반등 시도가 막힌 뒤 2.7억 달러 이상 청산 매물이 쏟아지며 44,990.98달러(-3.04%, 12/21 UTC)로 밀렸고 <b>이더리움</b>도 1,485.80달러(-3.54%, UTC)로 동반 하락했습니다.</li>
+                
+            </ul>
+        </section>
+
+        
+        <section class="takeaway-card">
+            <div class="takeaway-kicker">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                한 줄 해석
+            </div>
+            <p class="takeaway-body">미 10년물 국채금리가 5.0%를 넘고 비트코인이 45,000달러 아래로 밀리는 와중에도 한·미 증시가 나란히 오른 것은, 지금의 연말 랠리가 <b>광범위한 유동성 장세가 아니라 수출·AI·로봇 등 실적 모멘텀 중심의 선별적 매수</b>임을 보여줍니다. 다만 코스피 외국인 12거래일 연속 이탈과 5%대 금리 부담이 공존해 12/23 근원 PCE가 단기 추세의 분수령이 될 전망입니다.</p>
+        </section>
+        
+
+        
+        <div class="img-card">
+            <img src="charts/2026_12_21/overview_daily.png" alt="일간 글로벌 금융시장 마감 요약">
+        </div>
+        
+
+        
+        <div class="focus-grid">
+            
+            <div class="focus-item" style="--acc: #0f172a;">
+                <div class="focus-label">국내 마감 (KR)</div>
+                <div class="focus-text"><b>KOSPI</b>(+2.72%)와 <b>KOSDAQ</b>(759.19, +1.64%)이 동반 급등했습니다. 기관 1.3조 원 순매수가 외국인·개인 차익실현을 온전히 받아내며 3거래일 연속 반등 흐름을 이어갔습니다.</div>
+            </div>
+            
+            <div class="focus-item" style="--acc: #7c3aed;">
+                <div class="focus-label">원자재·달러</div>
+                <div class="focus-text"><b>달러 지수</b>는 106.28(-0.01%)로 보합권에 머문 가운데 <b>금 선물</b>은 5%대 미 국채금리 부담에 3,634.90달러(-1.17%)로 밀렸습니다. <b>WTI</b>(81.26달러, +0.01%)·<b>브렌트유</b>(88.22달러, -2.00%)는 월물 교체(롤오버) 영향이 겹치며 혼조를 보였습니다.</div>
+            </div>
+            
+            <div class="focus-item" style="--acc: #2563eb;">
+                <div class="focus-label">오늘·내일 체크</div>
+                <div class="focus-text"><b>12/22</b>(10:00 EST) 미 12월 콘퍼런스보드 소비자신뢰지수·리치먼드 연은 제조업지수, <b>12/23</b>(08:30 EST) 11월 근원 PCE·Q3 GDP 확정치·내구재수주·신규실업수당 청구가 집중 발표됩니다.</div>
+            </div>
+            
+        </div>
+        
+
+        <footer class="foot">
+            데이터 출처: Yahoo Finance(주식·지수·원자재 공식 1d 종가, 환율·가상자산 15m UTC 기준), CNN Fear &amp; Greed Index(일간 기준)<br>
+            면책 안내: 본 브리프는 정보 제공 및 개인 기록 목적의 일간 시장 요약이며, 투자 권유가 아닙니다.
+        </footer>
+    </div>
+    <script>
+        (function () {
+            const sel = document.getElementById('daily-archive-select');
+            if (sel) {
+                sel.addEventListener('change', function () {
+                    if (!this.value) return;
+                    window.location.href = 'report_' + this.value.replace(/-/g, '_') + '.html';
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
