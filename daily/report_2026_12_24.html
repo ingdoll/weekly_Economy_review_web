@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>일간 금융시장 브리프 (2026-12-24 (목)) · 산타랠리 개막·VIX 15 하회</title>
+    <style>
+        @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body {
+            margin: 0;
+            padding: 0;
+            background: #f4f5f7;
+            color: #0f172a;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+        .wrap {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 26px 18px 44px;
+        }
+        .masthead {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            padding: 4px 2px 16px;
+            border-bottom: 2px solid #0f172a;
+            margin-bottom: 16px;
+        }
+        .kicker {
+            font-size: 10.5px;
+            font-weight: 800;
+            letter-spacing: 1.1px;
+            color: #475569;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+        h1 {
+            margin: 0;
+            font-size: clamp(22px, 3.2vw, 26px);
+            font-weight: 800;
+            letter-spacing: -0.6px;
+            line-height: 1.2;
+        }
+        .meta {
+            margin-top: 5px;
+            font-size: 12.5px;
+            color: #64748b;
+            font-weight: 500;
+            font-variant-numeric: tabular-nums;
+        }
+        .head-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .nav-link {
+            font-size: 12px;
+            font-weight: 700;
+            color: #0f172a;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 6px 11px;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .nav-link:hover {
+            background: #0f172a;
+            color: #ffffff;
+            border-color: #0f172a;
+        }
+        .archive-select {
+            appearance: none;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 6px 26px 6px 10px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            color: #0f172a;
+            cursor: pointer;
+            font-variant-numeric: tabular-nums;
+            background-image: linear-gradient(45deg, transparent 50%, #475569 50%), linear-gradient(135deg, #475569 50%, transparent 50%);
+            background-position: calc(100% - 13px) 50%, calc(100% - 8px) 50%;
+            background-size: 4.5px 4.5px, 4.5px 4.5px;
+            background-repeat: no-repeat;
+        }
+        .card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 20px 24px;
+            margin-bottom: 16px;
+            box-shadow: 0 8px 24px -14px rgba(15, 23, 42, 0.08);
+        }
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 14px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 12px;
+            letter-spacing: -0.2px;
+        }
+        .card-title svg {
+            width: 16px;
+            height: 16px;
+            color: #2563eb;
+            flex-shrink: 0;
+        }
+        .bullets {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            font-size: 14.5px;
+            color: #334155;
+        }
+        .bullets li {
+            position: relative;
+            padding-left: 16px;
+            margin-bottom: 9px;
+            word-break: keep-all;
+        }
+        .bullets li:last-child { margin-bottom: 0; }
+        .bullets li::before {
+            content: '';
+            position: absolute;
+            left: 2px;
+            top: 10px;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #0f172a;
+        }
+        .card b, .takeaway-body b, .focus-text b {
+            color: #0f172a;
+            font-weight: 800;
+            border-bottom: 2px solid #cbd5e1;
+            padding: 0 1px;
+        }
+        .tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            color: #0f172a;
+            background: #f1f5f9;
+            padding: 1px 6px;
+            border-radius: 5px;
+            margin-right: 6px;
+        }
+        .takeaway-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #0f172a;
+            border-radius: 14px;
+            padding: 15px 20px;
+            margin-bottom: 16px;
+        }
+        .takeaway-kicker {
+            font-size: 10.5px;
+            font-weight: 800;
+            letter-spacing: 0.7px;
+            color: #475569;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .takeaway-kicker svg {
+            width: 14px;
+            height: 14px;
+            color: #0f172a;
+        }
+        .takeaway-body {
+            font-size: 14.3px;
+            color: #1e293b;
+            line-height: 1.65;
+            word-break: keep-all;
+            margin: 0;
+        }
+        .img-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 16px;
+            box-shadow: 0 8px 24px -14px rgba(15, 23, 42, 0.08);
+        }
+        .img-card img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+        .focus-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .focus-item {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-top: 3px solid var(--acc, #0f172a);
+            border-radius: 12px;
+            padding: 13px 14px;
+            min-width: 0;
+        }
+        .focus-label {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--acc, #475569);
+            letter-spacing: 0.2px;
+            margin-bottom: 5px;
+        }
+        .focus-text {
+            font-size: 12.9px;
+            color: #334155;
+            line-height: 1.55;
+            word-break: keep-all;
+        }
+        .foot {
+            font-size: 11.5px;
+            color: #94a3b8;
+            padding: 8px 2px 0;
+            border-top: 1px solid #e2e8f0;
+            line-height: 1.65;
+        }
+        @media (max-width: 640px) {
+            .wrap { padding: 18px 14px 32px; }
+            .focus-grid { grid-template-columns: 1fr; }
+            .card { padding: 18px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <header class="masthead">
+            <div>
+                <div class="kicker">Daily Market Brief</div>
+                <h1>일간 금융시장 브리프 · 산타랠리 개막·VIX 15 하회</h1>
+                <div class="meta">2026-12-24 (목) 마감 기준 · 2026-12-25 12:20 KST</div>
+            </div>
+            <div class="head-actions">
+                
+                <select id="daily-archive-select" class="archive-select" aria-label="지난 일간 브리프 이동">
+                    
+                    <option value="2026-12-24" selected>2026-12-24</option>
+                    
+                    <option value="2026-12-23" >2026-12-23</option>
+                    
+                    <option value="2026-12-22" >2026-12-22</option>
+                    
+                    <option value="2026-12-21" >2026-12-21</option>
+                    
+                    <option value="2026-12-18" >2026-12-18</option>
+                    
+                </select>
+                
+                <a class="nav-link" href="../index.html">주간 리포트</a>
+            </div>
+        </header>
+
+        <section class="card">
+            <div class="card-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="2.5 12 7 12 10 5 14 19 17 12 21.5 12"/></svg>
+                핵심 3줄 요약
+            </div>
+            <ul class="bullets">
+                
+                <li><span class="tag">증시</span>성탄절 전야 조기 폐장(13:00 EST)으로 시작된 산타랠리 구간에서 <b>미·중 무역휴전 6개월 연장</b> 온기와 기술·AI주 매수세(MS +1.4%·오라클 +1.88%·엔비디아 +0.72%)가 이어졌습니다. <b>Dow</b>(50,539.15, +0.86%)가 50,500선을 넘어섰고 <b>S&P 500</b>(7,430.93, +0.71%)과 <b>NASDAQ</b>(25,187.15, +0.63%)도 동반 상승했으며, 부동산(+1.19%)·커뮤니케이션(+1.15%)을 중심으로 <b>S&P 500 11개 전 섹터</b>가 강세 마감했습니다.</li>
+                
+                <li><span class="tag">거시·유가</span>미 10년물 국채금리가 5.03% 선에서 단단한 흐름을 유지했으나 중동 공습 우려 완화가 지속되며 <b>브렌트유</b>(88.22달러, -2.68%)와 <b>WTI</b>(80.93달러, -0.44%)는 하락세를 이어갔습니다. 반면 <b>금 선물</b>은 3,646.70달러(+0.78%)로 상승 폭을 넓혔고 <b>달러 지수</b>는 106.06(-0.29%)으로 소폭 밀렸습니다.</li>
+                
+                <li><span class="tag">심리·코인</span>위험선호가 회복되며 <b>VIX</b>는 14.82(-5.48%)로 9월 말 이후 처음 15선 아래로 내려왔고 <b>공포·탐욕 지수</b>는 54.29(+4.91%)로 50선을 웃돌았습니다. <b>비트코인</b>은 전일(12/23) 미 현물 ETF 순유입 전환(+1,980만 달러)과 무역 완화 기대 속에 49,181.67달러(+4.64%, 12/24 UTC)로 급반등했고 <b>이더리움</b>도 1,560.09달러(+2.35%, UTC)로 올랐습니다.</li>
+                
+            </ul>
+        </section>
+
+        
+        <section class="takeaway-card">
+            <div class="takeaway-kicker">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                한 줄 해석
+            </div>
+            <p class="takeaway-body">10년물 국채금리가 5.0%대에 머무는데도 S&P 500 전 섹터가 오르고 VIX가 14.82까지 낮아진 점은, 연말 저유동성 구간에서 시장이 <b>금리 부담보다 무역·지정학 리스크 완화와 계절적 위험선호</b>에 무게를 뒀음을 보여줍니다. 다만 12/25(UTC 08:00) 데리비트 약 90억 달러 BTC·13.2억 달러 ETH 옵션 만기가 휴장 중 겹쳐 가상자산 단기 변동성 확대 가능성은 열어둘 필요가 있습니다.</p>
+        </section>
+        
+
+        
+        <div class="img-card">
+            <img src="charts/2026_12_24/overview_daily.png" alt="일간 글로벌 금융시장 마감 요약">
+        </div>
+        
+
+        
+        <div class="focus-grid">
+            
+            <div class="focus-item" style="--acc: #0f172a;">
+                <div class="focus-label">국내 마감 (KR)</div>
+                <div class="focus-text">장 초반 5,290선 위로 출발한 <b>KOSPI</b>(5,246.43, +0.44%)는 연휴 관망세에도 9거래일 연속 이어진 기관 순매수(+1조 5,427억 원)가 외국인(-3,934억 원)·개인(-1조 1,805억 원) 매물을 흡수하며 이틀째 상승했습니다. 반면 <b>KOSDAQ</b>(737.23, -0.45%)은 반도체 소부장 약세와 차익 실현으로 사흘째 밀렸고 수출업체 네고 물량 유입 속에 원/달러 환율은 1,332.98원(-0.31%, UTC 15m 기준·서울 주간 종가 1,335.4원)으로 하락했습니다.</div>
+            </div>
+            
+            <div class="focus-item" style="--acc: #7c3aed;">
+                <div class="focus-label">원자재·달러</div>
+                <div class="focus-text">중동 지정학 프리미엄 축소가 이어지며 <b>브렌트유</b>(-2.68%)·<b>WTI</b>(-0.44%)가 동반 약세를 보였고 글로벌 위험선호 회복 속에 <b>달러 지수</b>는 106.06(-0.29%)으로 눌렸습니다. <b>금 선물</b>은 3,646.70달러(+0.78%)로 견조하게 반등했습니다.</div>
+            </div>
+            
+            <div class="focus-item" style="--acc: #2563eb;">
+                <div class="focus-label">오늘·내일 체크</div>
+                <div class="focus-text"><b>12/25(금)</b> 한·미 금융시장은 성탄절로 휴장하며, 08:00 UTC(한국시간 17:00) 데리비트에서 약 90억 달러 BTC·13.2억 달러 ETH 옵션 만기(BTC 맥스페인 60,000달러)가 도래합니다. 토요일 휴장을 지나 <b>12/27(일)</b> 주간 리포트가 발행되며 <b>12/28(월)</b> 산타랠리 지속 여부와 국내 연말 폐장(12/30) 일정을 점검할 시점입니다.</div>
+            </div>
+            
+        </div>
+        
+
+        <footer class="foot">
+            데이터 출처: Yahoo Finance(주식·지수·원자재 공식 1d 종가, 환율·가상자산 15m UTC 기준), CNN Fear &amp; Greed Index(일간 기준)<br>
+            면책 안내: 본 브리프는 정보 제공 및 개인 기록 목적의 일간 시장 요약이며, 투자 권유가 아닙니다.
+        </footer>
+    </div>
+    <script>
+        (function () {
+            const sel = document.getElementById('daily-archive-select');
+            if (sel) {
+                sel.addEventListener('change', function () {
+                    if (!this.value) return;
+                    window.location.href = 'report_' + this.value.replace(/-/g, '_') + '.html';
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
