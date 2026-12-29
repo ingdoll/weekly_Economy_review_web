@@ -1,0 +1,8 @@
+# Keep report HTML and private sections out of public GitHub Pages
+# (Only archive/charts/ and daily/charts/ PNGs stay public for WikiDocs blog images)
+*.html
+reports/
+booklet/
+deepdive/
+risk/
+watchlist/
