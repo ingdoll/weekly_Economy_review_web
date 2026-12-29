@@ -3594,13 +3594,44 @@
         /* Cloud pairing hash banner */
         document.getElementById('btn-csync-accept').addEventListener('click', async () => {
             if (!pendingCloudCfg) return;
-            syncCfg = pendingCloudCfg;
-            pendingCloudCfg = null;
-            elCsyncBanner.hidden = true;
-            saveSyncCfg();
-            refreshCloudStatusText();
-            const pulled = await pullCloudIfConfigured(true);
-            showToast(pulled ? '클라우드 연결 및 최신 목록 동기화 완료' : '클라우드 동기화 연결됨');
+            const candidateCfg = pendingCloudCfg;
+            try {
+                setCloudUiState('syncing', '연결 중…');
+                const remote = candidateCfg.mode === 'worker'
+                    ? await pullFromWorker(candidateCfg)
+                    : await pullFromGist(candidateCfg);
+                syncCfg = candidateCfg;
+                pendingCloudCfg = null;
+                elCsyncBanner.hidden = true;
+                saveSyncCfg();
+                if (remote && remote.items.length) {
+                    items = remote.items;
+                    metaState.updatedAt = remote.updatedAt || Date.now();
+                    saveMeta();
+                    saveItems(true);
+                    renderAll();
+                    refreshCloudStatusText(`클라우드에서 ${items.length}종목 반영 (${nowTimeStr()})`);
+                    showToast('클라우드 연결 및 최신 목록 동기화 완료');
+                } else {
+                    if (items.length) {
+                        const ts = metaState.updatedAt || Date.now();
+                        metaState.updatedAt = ts;
+                        saveMeta();
+                        if (syncCfg.mode === 'worker') {
+                            await pushToWorker(syncCfg, { updatedAt: ts, items });
+                        } else if (syncCfg.mode === 'gist') {
+                            await pushToGist(syncCfg, { updatedAt: ts, items });
+                        }
+                    }
+                    refreshCloudStatusText(`클라우드 연결 완료 · 현재 ${items.length}종목 동기화됨`);
+                    showToast('클라우드 연결 및 현재 목록 동기화 완료');
+                }
+                refreshQuotes(false);
+            } catch (err) {
+                setCloudUiState('error', '연결 실패');
+                elCloudStatusTxt.textContent = `연결 실패: ${err.message}`;
+                showToast(`클라우드 연결 실패: ${err.message}`);
+            }
         });
         document.getElementById('btn-csync-cancel').addEventListener('click', () => {
             pendingCloudCfg = null;
