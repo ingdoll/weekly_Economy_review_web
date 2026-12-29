@@ -588,6 +588,16 @@
             background: var(--bg-subtle);
             border: 1px solid var(--border-color);
         }
+        .wl-feed-up {
+            color: var(--up);
+            background: var(--up-bg);
+            border: 1px solid var(--up-border);
+        }
+        .wl-feed-down {
+            color: var(--down);
+            background: var(--down-bg);
+            border: 1px solid var(--down-border);
+        }
         .wl-sub-row {
             display: flex;
             align-items: center;
@@ -924,10 +934,44 @@
             position: relative;
             width: 100%;
             height: 380px;
+            padding-top: 6px;
+            padding-bottom: 2px;
             border: 1px solid var(--border-color);
             border-radius: 10px;
             overflow: hidden;
             background: #ffffff;
+        }
+        .fng-gauge-card {
+            grid-column: 1 / -1;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            border-radius: 9px;
+            padding: 10px 12px;
+        }
+        .fng-gauge-track {
+            position: relative;
+            height: 10px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #1d4ed8 0%, #60a5fa 25%, #94a3b8 50%, #f59e0b 75%, #dc2626 100%);
+            margin: 8px 0 6px;
+        }
+        .fng-gauge-marker {
+            position: absolute;
+            top: 50%;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #0f172a;
+            border: 2.5px solid #ffffff;
+            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.35);
+            transform: translate(-50%, -50%);
+        }
+        .fng-gauge-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-muted);
         }
         .wl-adv-chart-box .tradingview-widget-container,
         .wl-adv-chart-box .tradingview-widget-container__widget,
@@ -1300,7 +1344,7 @@
                     aria-label="종목 검색 (한글, 초성, 코드, 티커)"
                     autocomplete="off"
                     spellcheck="false"
-                    placeholder="종목 검색: 안랩, ㅇㄹ, 한화에어로, NVDA, TIGER..."
+                    placeholder="종목 검색: 안랩, ㅇㄹ, NVDA, VIX, 공포탐욕..."
                 >
                 <button type="button" class="search-clear" id="search-clear" hidden aria-label="검색어 지우기">×</button>
             </div>
@@ -1352,7 +1396,7 @@
         <main id="wl-list" class="wl-list" aria-label="관심종목 목록"></main>
 
         <footer class="foot">
-            시세·차트: 국내(KRX) 0초 실시간 시세 및 캔들차트는 Cloudflare Worker 프록시를 통해 제공되며, 해외·코인·환율·금리는 TradingView 공개 스캐너(코인·환율 실시간, 미장 15분 지연)를 사용합니다. · 개인 관심종목은 이 기기 브라우저(localStorage)에만 저장되며 공개 저장소에 올라가지 않습니다.<br>
+            시세·차트: 전 시장(국장·미장·ETF·코인·환율·VIX·공포탐욕) 통합 <code>lightweight-charts</code> 제공 (Cloudflare Worker 프록시 · TradingView 공개 스캐너). · 개인 관심종목은 이 기기 브라우저(localStorage)에만 저장되며 공개 저장소에 올라가지 않습니다.<br>
             팁: 모바일 Safari/Chrome에서 <strong>홈 화면에 추가</strong>하면 앱처럼 바로 열 수 있습니다. PC↔모바일 동기화는 우측 상단 <strong>동기화·QR</strong>을 사용하세요.
         </footer>
     </div>
@@ -1393,6 +1437,7 @@
                         <option value="보안·국내"></option>
                         <option value="보안·미국"></option>
                         <option value="ETF·지수"></option>
+                        <option value="심리·지수"></option>
                         <option value="코인·원자재"></option>
                     </datalist>
                 </div>
@@ -1580,7 +1625,10 @@
             { symbol: 'BINANCE:ETHUSDT', name: '이더리움', group: '코인·원자재' },
             { symbol: 'FX_IDC:USDKRW', name: '원/달러 환율', group: '코인·원자재' },
             { symbol: 'TVC:GOLD', name: '국제 금', group: '코인·원자재' },
-            { symbol: 'TVC:US10Y', name: '미 국채 10년', group: 'ETF·지수' }
+            { symbol: 'TVC:US10Y', name: '미 국채 10년', group: 'ETF·지수' },
+            { symbol: 'TVC:VIX', name: 'VIX 공포지수', group: '심리·지수' },
+            { symbol: 'SENTIMENT:CNN_FNG', name: 'CNN 공포·탐욕(F&G)', group: '심리·지수' },
+            { symbol: 'SENTIMENT:CRYPTO_FNG', name: '크립토 공포·탐욕', group: '심리·지수' }
         ];
 
         const CYBER_PRESETS = [
@@ -1606,13 +1654,6 @@
         ];
 
         const INTERVALS = [
-            { code: '15', label: '15분' },
-            { code: '60', label: '1시간' },
-            { code: 'D', label: '일봉' },
-            { code: 'W', label: '주봉' }
-        ];
-
-        const KRX_INTERVALS = [
             { code: '5', label: '5분' },
             { code: '15', label: '15분' },
             { code: '60', label: '1시간' },
@@ -1621,7 +1662,28 @@
             { code: 'M', label: '월봉' }
         ];
 
+        const SENTIMENT_RANGES = [
+            { code: '30', label: '1개월' },
+            { code: '90', label: '3개월' },
+            { code: '180', label: '6개월' },
+            { code: '365', label: '1년' }
+        ];
+
         const chartCleanups = new WeakMap();
+
+        function isSentimentSymbol(symbol) {
+            return typeof symbol === 'string' && symbol.startsWith('SENTIMENT:');
+        }
+
+        function translateSentimentRating(rating) {
+            const key = String(rating || '').trim().toLowerCase();
+            if (key === 'extreme fear') return { text: '극단적 공포', cls: 'wl-feed-down' };
+            if (key === 'fear') return { text: '공포', cls: 'wl-feed-down' };
+            if (key === 'neutral') return { text: '중립', cls: 'wl-feed-none' };
+            if (key === 'greed') return { text: '탐욕', cls: 'wl-feed-up' };
+            if (key === 'extreme greed') return { text: '극단적 탐욕', cls: 'wl-feed-up' };
+            return { text: '심리지수', cls: 'wl-feed-none' };
+        }
 
         function getQuoteWorkerUrl() {
             if (syncCfg && syncCfg.mode === 'worker' && syncCfg.workerUrl) {
@@ -1653,8 +1715,13 @@
             return `${mm}-${dd} ${hh}:${mi}`;
         }
 
-        function formatKrwPrice(v) {
-            return Number.isFinite(v) ? Math.round(v).toLocaleString('ko-KR') : '—';
+        function formatChartNum(v, symbol, currency) {
+            if (!Number.isFinite(v)) return '—';
+            if (symbol === 'TVC:US10Y' || currency === '%') return `${v.toFixed(3)}%`;
+            if (symbol.startsWith('KRX:')) return Math.round(v).toLocaleString('ko-KR');
+            if (symbol.startsWith('FX_IDC:')) return v.toLocaleString('ko-KR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            if (Math.abs(v) < 1) return v.toLocaleString('en-US', { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+            return v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         }
 
         const SCAN_COLUMNS = [
@@ -1745,11 +1812,13 @@
                 });
                 return map;
             },
-            async fetchKrxCandles(symbol, interval) {
+            async fetchCandles(symbol, interval) {
                 const base = getQuoteWorkerUrl();
                 const resp = await fetch(`${base}/api/candles?symbol=${encodeURIComponent(symbol)}&interval=${encodeURIComponent(interval)}`);
                 if (!resp.ok) {
-                    throw new Error(`HTTP ${resp.status}`);
+                    const err = new Error(`HTTP ${resp.status}`);
+                    err.status = resp.status;
+                    throw err;
                 }
                 return resp.json();
             },
@@ -1762,8 +1831,10 @@
                 }
                 slotEl.textContent = '';
             },
-            async mountKrxCandleChart(slotEl, symbol, interval) {
+            async mountUnifiedChart(slotEl, symbol, intervalOrRange) {
                 if (!slotEl || !SYMBOL_RE.test(symbol)) return;
+                const isKrx = symbol.startsWith('KRX:');
+                const isSent = isSentimentSymbol(symbol);
                 const codeOnly = symbol.split(':')[1] || '';
                 const reqSeq = String((Number(slotEl.dataset.reqSeq || '0')) + 1);
                 slotEl.dataset.reqSeq = reqSeq;
@@ -1771,58 +1842,200 @@
                 this.unmountChart(slotEl);
                 const loadingBox = document.createElement('div');
                 loadingBox.className = 'krx-chart-status';
-                loadingBox.textContent = 'KRX 캔들차트 불러오는 중…';
+                loadingBox.textContent = isSent ? '심리지수 추이 불러오는 중…' : '차트 불러오는 중…';
                 slotEl.appendChild(loadingBox);
 
+                const apiInterval = isSent ? 'D' : intervalOrRange;
                 let data;
                 try {
-                    data = await this.fetchKrxCandles(symbol, interval);
+                    data = await this.fetchCandles(symbol, apiInterval);
                 } catch (err) {
                     if (slotEl.dataset.reqSeq !== reqSeq || !slotEl.isConnected) return;
+                    // Graceful fallback to TradingView embed widget for unsupported non-KRX non-sentiment tickers
+                    if (!isKrx && !isSent) {
+                        this.mountAdvancedChart(slotEl, symbol, intervalOrRange === 'M' ? 'M' : (intervalOrRange === '5' ? '5' : intervalOrRange));
+                        return;
+                    }
                     slotEl.textContent = '';
                     const errBox = document.createElement('div');
                     errBox.className = 'krx-chart-status';
                     const msg = document.createElement('div');
-                    msg.textContent = `캔들차트 조회에 실패했습니다 (${err.message}).`;
+                    msg.textContent = `차트 조회에 실패했습니다 (${err.message}).`;
                     const retryBtn = document.createElement('button');
                     retryBtn.type = 'button';
                     retryBtn.className = 'btn btn-sm btn-primary';
                     retryBtn.textContent = '다시 시도';
                     retryBtn.addEventListener('click', () => {
-                        this.mountKrxCandleChart(slotEl, symbol, interval);
+                        this.mountUnifiedChart(slotEl, symbol, intervalOrRange);
                     });
-                    const links = document.createElement('div');
-                    links.className = 'krx-links';
-                    [
-                        { label: '네이버 차트 ↗', url: `https://m.stock.naver.com/domestic/stock/${encodeURIComponent(codeOnly)}/chart` },
-                        { label: '토스증권 ↗', url: `https://tossinvest.com/stocks/A${encodeURIComponent(codeOnly)}` }
-                    ].forEach((lk) => {
-                        const a = document.createElement('a');
-                        a.className = 'btn btn-sm';
-                        a.href = lk.url;
-                        a.target = '_blank';
-                        a.rel = 'noopener noreferrer';
-                        a.textContent = lk.label;
-                        links.appendChild(a);
-                    });
-                    errBox.appendChild(msg);
-                    errBox.appendChild(retryBtn);
-                    errBox.appendChild(links);
+                    if (isKrx) {
+                        const links = document.createElement('div');
+                        links.className = 'krx-links';
+                        [
+                            { label: '네이버 차트 ↗', url: `https://m.stock.naver.com/domestic/stock/${encodeURIComponent(codeOnly)}/chart` },
+                            { label: '토스증권 ↗', url: `https://tossinvest.com/stocks/A${encodeURIComponent(codeOnly)}` }
+                        ].forEach((lk) => {
+                            const a = document.createElement('a');
+                            a.className = 'btn btn-sm';
+                            a.href = lk.url;
+                            a.target = '_blank';
+                            a.rel = 'noopener noreferrer';
+                            a.textContent = lk.label;
+                            links.appendChild(a);
+                        });
+                        errBox.appendChild(msg);
+                        errBox.appendChild(retryBtn);
+                        errBox.appendChild(links);
+                    } else {
+                        errBox.appendChild(msg);
+                        errBox.appendChild(retryBtn);
+                    }
                     slotEl.appendChild(errBox);
                     return;
                 }
 
                 if (slotEl.dataset.reqSeq !== reqSeq || !slotEl.isConnected) return;
-                const candles = Array.isArray(data && data.candles) ? data.candles : [];
-                const intraday = Boolean(data && data.intraday);
-
-                if (!candles.length || !window.LightweightCharts) {
+                if (!window.LightweightCharts) {
                     slotEl.textContent = '';
                     const emptyBox = document.createElement('div');
                     emptyBox.className = 'krx-chart-status';
-                    emptyBox.textContent = !window.LightweightCharts
-                        ? '차트 라이브러리를 불러오지 못했습니다. 새로고침해 주세요.'
-                        : '표시할 캔들 데이터가 없습니다.';
+                    emptyBox.textContent = '차트 라이브러리를 불러오지 못했습니다. 새로고침해 주세요.';
+                    slotEl.appendChild(emptyBox);
+                    return;
+                }
+
+                const LWC = window.LightweightCharts;
+                const width = Math.max(260, Math.round(slotEl.clientWidth || 340));
+                const height = Math.max(320, Math.round((slotEl.clientHeight || 380) - 8));
+
+                // Sentiment Area Chart (0-100 scale)
+                if (data && data.chartType === 'sentiment') {
+                    const allPts = Array.isArray(data.points) ? data.points : [];
+                    const days = Math.max(30, Number(intervalOrRange) || 180);
+                    const pts = allPts.slice(-days);
+                    if (!pts.length) {
+                        slotEl.textContent = '';
+                        const emptyBox = document.createElement('div');
+                        emptyBox.className = 'krx-chart-status';
+                        emptyBox.textContent = '표시할 심리지수 데이터가 없습니다.';
+                        slotEl.appendChild(emptyBox);
+                        return;
+                    }
+
+                    slotEl.textContent = '';
+                    const legend = document.createElement('div');
+                    legend.className = 'krx-chart-legend';
+                    const canvasWrap = document.createElement('div');
+                    canvasWrap.className = 'krx-chart-canvas';
+                    slotEl.appendChild(legend);
+                    slotEl.appendChild(canvasWrap);
+
+                    const chart = LWC.createChart(canvasWrap, {
+                        width,
+                        height,
+                        layout: {
+                            background: { color: '#ffffff' },
+                            textColor: '#475569',
+                            fontFamily: 'Pretendard, system-ui, -apple-system, sans-serif',
+                            fontSize: 11
+                        },
+                        grid: {
+                            vertLines: { color: '#f1f5f9' },
+                            horzLines: { color: '#f1f5f9' }
+                        },
+                        crosshair: { mode: LWC.CrosshairMode.Normal },
+                        rightPriceScale: {
+                            borderColor: '#e2e8f0',
+                            scaleMargins: { top: 0.18, bottom: 0.08 }
+                        },
+                        timeScale: { borderColor: '#e2e8f0', timeVisible: false },
+                        localization: {
+                            locale: 'ko-KR',
+                            priceFormatter: (p) => `${Number(p).toFixed(0)}`
+                        }
+                    });
+
+                    const areaSeries = chart.addAreaSeries({
+                        lineColor: '#2563eb',
+                        topColor: 'rgba(37, 99, 235, 0.22)',
+                        bottomColor: 'rgba(37, 99, 235, 0.02)',
+                        lineWidth: 2,
+                        autoscaleInfoProvider: () => ({ priceRange: { minValue: 0, maxValue: 100 } })
+                    });
+                    areaSeries.setData(pts.map((p) => ({ time: p.time, value: p.value })));
+
+                    [
+                        { price: 25, color: '#2563eb', title: '공포(25)' },
+                        { price: 50, color: '#94a3b8', title: '중립(50)' },
+                        { price: 75, color: '#dc2626', title: '탐욕(75)' }
+                    ].forEach((lvl) => {
+                        areaSeries.createPriceLine({
+                            price: lvl.price,
+                            color: lvl.color,
+                            lineWidth: 1,
+                            lineStyle: LWC.LineStyle.Dashed,
+                            axisLabelVisible: true,
+                            title: lvl.title
+                        });
+                    });
+
+                    const ptByTime = new Map(pts.map((p) => [p.time, p]));
+                    const lastPt = pts[pts.length - 1];
+                    const renderSentLegend = (pt) => {
+                        if (!pt) return;
+                        legend.textContent = '';
+                        const meta = translateSentimentRating(pt.rating);
+                        const addSp = (t, c) => {
+                            const sp = document.createElement('span');
+                            if (c) sp.className = c;
+                            sp.textContent = t;
+                            legend.appendChild(sp);
+                        };
+                        addSp(String(pt.time), 'krx-lg-time');
+                        addSp(`${Number.isInteger(pt.value) ? pt.value : pt.value.toFixed(1)}점`, pt.value >= 55 ? 'krx-lg-up' : (pt.value <= 45 ? 'krx-lg-down' : 'krx-lg-time'));
+                        addSp(meta.text, 'krx-lg-ohlc');
+                    };
+                    renderSentLegend(lastPt);
+                    chart.subscribeCrosshairMove((param) => {
+                        if (!param || param.time === undefined || !ptByTime.has(param.time)) {
+                            renderSentLegend(lastPt);
+                            return;
+                        }
+                        renderSentLegend(ptByTime.get(param.time));
+                    });
+                    chart.timeScale().fitContent();
+
+                    let ro = null;
+                    if (typeof ResizeObserver === 'function') {
+                        ro = new ResizeObserver((entries) => {
+                            for (const entry of entries) {
+                                const w = Math.max(260, Math.round(entry.contentRect.width));
+                                const h = Math.max(320, Math.round(entry.contentRect.height - 8));
+                                if (w > 0 && h > 0) chart.applyOptions({ width: w, height: h });
+                            }
+                        });
+                        ro.observe(slotEl);
+                    }
+                    chartCleanups.set(slotEl, {
+                        dispose() {
+                            if (ro) ro.disconnect();
+                            try { chart.remove(); } catch { /* ignore */ }
+                        }
+                    });
+                    return;
+                }
+
+                // Unified Candlestick Chart (KRX, US, ETF, Crypto, FX, VIX)
+                const candles = Array.isArray(data && data.candles) ? data.candles : [];
+                const intraday = Boolean(data && data.intraday);
+                const currency = (data && data.currency) || '';
+                const hasVolume = candles.some((c) => (c.volume || 0) > 0);
+
+                if (!candles.length) {
+                    slotEl.textContent = '';
+                    const emptyBox = document.createElement('div');
+                    emptyBox.className = 'krx-chart-status';
+                    emptyBox.textContent = '표시할 캔들 데이터가 없습니다.';
                     slotEl.appendChild(emptyBox);
                     return;
                 }
@@ -1835,10 +2048,6 @@
                 slotEl.appendChild(legend);
                 slotEl.appendChild(canvasWrap);
 
-                const width = Math.max(260, Math.round(slotEl.clientWidth || 340));
-                const height = Math.max(320, Math.round(slotEl.clientHeight || 380));
-
-                const LWC = window.LightweightCharts;
                 const chart = LWC.createChart(canvasWrap, {
                     width,
                     height,
@@ -1857,7 +2066,7 @@
                     },
                     rightPriceScale: {
                         borderColor: '#e2e8f0',
-                        scaleMargins: { top: 0.16, bottom: 0.22 }
+                        scaleMargins: { top: 0.18, bottom: hasVolume ? 0.22 : 0.06 }
                     },
                     timeScale: {
                         borderColor: '#e2e8f0',
@@ -1866,7 +2075,7 @@
                     },
                     localization: {
                         locale: 'ko-KR',
-                        priceFormatter: (p) => Math.round(p).toLocaleString('ko-KR')
+                        priceFormatter: (p) => formatChartNum(p, symbol, currency)
                     }
                 });
 
@@ -1886,20 +2095,22 @@
                     close: c.close
                 })));
 
-                const volumeSeries = chart.addHistogramSeries({
-                    priceFormat: { type: 'volume' },
-                    priceScaleId: '',
-                    lastValueVisible: false,
-                    priceLineVisible: false
-                });
-                volumeSeries.priceScale().applyOptions({
-                    scaleMargins: { top: 0.80, bottom: 0 }
-                });
-                volumeSeries.setData(candles.map((c) => ({
-                    time: c.time,
-                    value: c.volume || 0,
-                    color: c.close >= c.open ? 'rgba(220, 38, 38, 0.28)' : 'rgba(37, 99, 235, 0.28)'
-                })));
+                if (hasVolume) {
+                    const volumeSeries = chart.addHistogramSeries({
+                        priceFormat: { type: 'volume' },
+                        priceScaleId: '',
+                        lastValueVisible: false,
+                        priceLineVisible: false
+                    });
+                    volumeSeries.priceScale().applyOptions({
+                        scaleMargins: { top: 0.80, bottom: 0 }
+                    });
+                    volumeSeries.setData(candles.map((c) => ({
+                        time: c.time,
+                        value: c.volume || 0,
+                        color: c.close >= c.open ? 'rgba(220, 38, 38, 0.28)' : 'rgba(37, 99, 235, 0.28)'
+                    })));
+                }
 
                 const ma5Data = calcSma(candles, 5);
                 const ma20Data = calcSma(candles, 20);
@@ -1937,17 +2148,17 @@
                         legend.appendChild(sp);
                     };
                     addSpan(formatCandleTime(bar.time, intraday), 'krx-lg-time');
-                    addSpan(`시 ${formatKrwPrice(bar.open)}`, 'krx-lg-ohlc');
-                    addSpan(`고 ${formatKrwPrice(bar.high)}`, 'krx-lg-ohlc');
-                    addSpan(`저 ${formatKrwPrice(bar.low)}`, 'krx-lg-ohlc');
-                    addSpan(`종 ${formatKrwPrice(bar.close)}`, isUp ? 'krx-lg-up' : 'krx-lg-down');
-                    addSpan(`량 ${formatVolume(bar.volume || 0)}`, 'krx-lg-ohlc');
+                    addSpan(`시 ${formatChartNum(bar.open, symbol, currency)}`, 'krx-lg-ohlc');
+                    addSpan(`고 ${formatChartNum(bar.high, symbol, currency)}`, 'krx-lg-ohlc');
+                    addSpan(`저 ${formatChartNum(bar.low, symbol, currency)}`, 'krx-lg-ohlc');
+                    addSpan(`종 ${formatChartNum(bar.close, symbol, currency)}`, isUp ? 'krx-lg-up' : 'krx-lg-down');
+                    if (hasVolume) addSpan(`량 ${formatVolume(bar.volume || 0)}`, 'krx-lg-ohlc');
                     const v5 = ma5Map.get(bar.time);
                     const v20 = ma20Map.get(bar.time);
                     const v60 = ma60Map.get(bar.time);
-                    if (v5 !== undefined) addSpan(`MA5 ${formatKrwPrice(v5)}`, 'krx-lg-ma5');
-                    if (v20 !== undefined) addSpan(`MA20 ${formatKrwPrice(v20)}`, 'krx-lg-ma20');
-                    if (v60 !== undefined) addSpan(`MA60 ${formatKrwPrice(v60)}`, 'krx-lg-ma60');
+                    if (v5 !== undefined) addSpan(`MA5 ${formatChartNum(v5, symbol, currency)}`, 'krx-lg-ma5');
+                    if (v20 !== undefined) addSpan(`MA20 ${formatChartNum(v20, symbol, currency)}`, 'krx-lg-ma20');
+                    if (v60 !== undefined) addSpan(`MA60 ${formatChartNum(v60, symbol, currency)}`, 'krx-lg-ma60');
                 };
 
                 renderLegend(lastBar);
@@ -1967,7 +2178,7 @@
                     ro = new ResizeObserver((entries) => {
                         for (const entry of entries) {
                             const w = Math.max(260, Math.round(entry.contentRect.width));
-                            const h = Math.max(320, Math.round(entry.contentRect.height));
+                            const h = Math.max(320, Math.round(entry.contentRect.height - 8));
                             if (w > 0 && h > 0) chart.applyOptions({ width: w, height: h });
                         }
                     });
@@ -2099,6 +2310,10 @@
 
         function formatPrice(val, symbol, q, withUnit = true) {
             if (val === null) return '—';
+            if (isSentimentSymbol(symbol)) {
+                const txt = Number.isInteger(val) ? String(val) : val.toFixed(1);
+                return withUnit ? `${txt}점` : txt;
+            }
             if (isYieldSymbol(symbol, q)) {
                 return `${val.toFixed(3)}%`;
             }
@@ -2112,6 +2327,7 @@
             const dec = Math.abs(val) < 1 ? 4 : 2;
             const txt = val.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
             if (!withUnit) return txt;
+            if (symbol === 'TVC:VIX' || symbol === 'CBOE:VIX') return txt;
             if (q && (q.currency === 'USD' || q.currency === 'USDT')) return `$${txt}`;
             return txt;
         }
@@ -2120,6 +2336,9 @@
             if (val === null) return '';
             const sign = val >= 0 ? '+' : '−';
             const abs = Math.abs(val);
+            if (isSentimentSymbol(symbol)) {
+                return `${sign}${Number.isInteger(abs) ? abs : abs.toFixed(1)}pt`;
+            }
             if (isYieldSymbol(symbol, q)) {
                 return `${sign}${(abs * 100).toFixed(1)}bp`;
             }
@@ -2153,6 +2372,9 @@
 
         function feedBadgeMeta(q) {
             if (!q) return { text: '시세 없음', cls: 'wl-feed-none' };
+            if (q.updateMode === 'sentiment') {
+                return translateSentimentRating(q.sentimentRating);
+            }
             const mode = q.updateMode || '';
             if (mode === 'streaming') return { text: '실시간', cls: 'wl-feed-live' };
             if (mode.includes('900')) return { text: '15분 지연', cls: 'wl-feed-delay15' };
@@ -2603,11 +2825,11 @@
                 return {
                     viewMode: parsed.viewMode === 'detail' ? 'detail' : 'compact',
                     interval: INTERVALS.some((iv) => iv.code === parsed.interval) ? parsed.interval : 'D',
-                    krxInterval: KRX_INTERVALS.some((iv) => iv.code === parsed.krxInterval) ? parsed.krxInterval : 'D',
+                    sentimentRange: SENTIMENT_RANGES.some((sr) => sr.code === parsed.sentimentRange) ? parsed.sentimentRange : '180',
                     autoPoll: parsed.autoPoll !== false
                 };
             } catch {
-                return { viewMode: 'compact', interval: 'D', krxInterval: 'D', autoPoll: true };
+                return { viewMode: 'compact', interval: 'D', sentimentRange: '180', autoPoll: true };
             }
         }
 
@@ -2887,11 +3109,13 @@
                 elStatusText.textContent = `최근 갱신 ${nowTimeStr()} · ${nextMap.size}/${items.length}종목 수신`;
                 updateCardQuotesInPlace();
                 if (!silent) {
-                    elList.querySelectorAll('.wl-card[data-symbol^="KRX:"]').forEach((card) => {
+                    elList.querySelectorAll('.wl-card[data-symbol]').forEach((card) => {
                         const det = card.querySelector('details.wl-chart-details');
                         const slot = card.querySelector('.wl-adv-chart-box');
+                        const sym = card.dataset.symbol;
                         if (det && det.open && slot) {
-                            QuoteAdapter.mountKrxCandleChart(slot, card.dataset.symbol, prefs.krxInterval || 'D');
+                            const param = isSentimentSymbol(sym) ? (prefs.sentimentRange || '180') : (prefs.interval || 'D');
+                            QuoteAdapter.mountUnifiedChart(slot, sym, param);
                         }
                     });
                 }
@@ -3038,11 +3262,19 @@
                 }
             }
 
-            // Expanded metrics grid & range bars
+            // Expanded metrics grid & range bars (sentiment vs market)
+            const isSent = isSentimentSymbol(item.symbol);
             const metricsGrid = card.querySelector('.metrics-grid');
             if (metricsGrid) {
                 metricsGrid.textContent = '';
-                const entries = [
+                const entries = isSent ? [
+                    { k: '현재 점수', v: q ? formatPrice(q.close, item.symbol, q, true) : '—', cls: '' },
+                    { k: '전일 종가', v: q && q.open !== null ? formatPrice(q.open, item.symbol, q, true) : '—', cls: '' },
+                    { k: '1주 전 대비', v: q && q.perfW !== null ? formatDiff(q.perfW, item.symbol, q) : '—', cls: q && q.perfW !== null ? (q.perfW >= 0 ? 'is-up' : 'is-down') : '' },
+                    { k: '1개월 전 대비', v: q && q.perf1M !== null ? formatDiff(q.perf1M, item.symbol, q) : '—', cls: q && q.perf1M !== null ? (q.perf1M >= 0 ? 'is-up' : 'is-down') : '' },
+                    { k: '상태', v: q ? translateSentimentRating(q.sentimentRating).text : '—', cls: '' },
+                    { k: '구간 범위', v: '0 – 100', cls: '' }
+                ] : [
                     { k: '시가', v: q ? formatPrice(q.open, item.symbol, q, false) : '—', cls: '' },
                     { k: '고가', v: q ? formatPrice(q.high, item.symbol, q, false) : '—', cls: '' },
                     { k: '저가', v: q ? formatPrice(q.low, item.symbol, q, false) : '—', cls: '' },
@@ -3068,24 +3300,52 @@
             const barsStack = card.querySelector('.bars-stack');
             if (barsStack) {
                 barsStack.textContent = '';
-                const dayCard = document.createElement('div');
-                dayCard.className = 'bar-card';
-                const dt = document.createElement('div');
-                dt.className = 'bar-title';
-                dt.textContent = '당일 저가–고가 위치';
-                dayCard.appendChild(dt);
-                dayCard.appendChild(createRangeElement('', q ? q.low : null, q ? q.high : null, q ? q.close : null, item.symbol, q, isUp));
+                if (isSent) {
+                    const gaugeCard = document.createElement('div');
+                    gaugeCard.className = 'fng-gauge-card';
+                    const gt = document.createElement('div');
+                    gt.className = 'bar-title';
+                    const mood = q ? translateSentimentRating(q.sentimentRating).text : '—';
+                    gt.textContent = `공포·탐욕 게이지 (0–100) · 현재: ${q ? formatPrice(q.close, item.symbol, q, true) : '—'} (${mood})`;
+                    const track = document.createElement('div');
+                    track.className = 'fng-gauge-track';
+                    if (q && q.close !== null) {
+                        const marker = document.createElement('div');
+                        marker.className = 'fng-gauge-marker';
+                        marker.style.left = `${Math.max(0, Math.min(100, q.close)).toFixed(1)}%`;
+                        track.appendChild(marker);
+                    }
+                    const labels = document.createElement('div');
+                    labels.className = 'fng-gauge-labels';
+                    ['극단적 공포 (0)', '공포 (25)', '중립 (50)', '탐욕 (75)', '극단적 탐욕 (100)'].forEach((txt) => {
+                        const sp = document.createElement('span');
+                        sp.textContent = txt;
+                        labels.appendChild(sp);
+                    });
+                    gaugeCard.appendChild(gt);
+                    gaugeCard.appendChild(track);
+                    gaugeCard.appendChild(labels);
+                    barsStack.appendChild(gaugeCard);
+                } else {
+                    const dayCard = document.createElement('div');
+                    dayCard.className = 'bar-card';
+                    const dt = document.createElement('div');
+                    dt.className = 'bar-title';
+                    dt.textContent = '당일 저가–고가 위치';
+                    dayCard.appendChild(dt);
+                    dayCard.appendChild(createRangeElement('', q ? q.low : null, q ? q.high : null, q ? q.close : null, item.symbol, q, isUp));
 
-                const yCard = document.createElement('div');
-                yCard.className = 'bar-card';
-                const yt = document.createElement('div');
-                yt.className = 'bar-title';
-                yt.textContent = '52주 최저–최고 위치';
-                yCard.appendChild(yt);
-                yCard.appendChild(createRangeElement('', q ? q.low52w : null, q ? q.high52w : null, q ? q.close : null, item.symbol, q, isUp));
+                    const yCard = document.createElement('div');
+                    yCard.className = 'bar-card';
+                    const yt = document.createElement('div');
+                    yt.className = 'bar-title';
+                    yt.textContent = '52주 최저–최고 위치';
+                    yCard.appendChild(yt);
+                    yCard.appendChild(createRangeElement('', q ? q.low52w : null, q ? q.high52w : null, q ? q.close : null, item.symbol, q, isUp));
 
-                barsStack.appendChild(dayCard);
-                barsStack.appendChild(yCard);
+                    barsStack.appendChild(dayCard);
+                    barsStack.appendChild(yCard);
+                }
             }
         }
 
@@ -3137,7 +3397,7 @@
             });
 
             const dl = document.getElementById('group-datalist');
-            const defaults = ['국내', '미국', '보안·국내', '보안·미국', 'ETF·지수', '코인·원자재'];
+            const defaults = ['국내', '미국', '보안·국내', '보안·미국', 'ETF·지수', '심리·지수', '코인·원자재'];
             const merged = Array.from(new Set([...defaults, ...counts.keys()]));
             dl.textContent = '';
             merged.forEach((g) => {
@@ -3325,91 +3585,64 @@
                 const advBox = document.createElement('div');
                 advBox.className = 'wl-adv-chart-box';
 
-                if (isKrx) {
-                    let cardInterval = prefs.krxInterval || 'D';
-                    KRX_INTERVALS.forEach((iv) => {
-                        const b = document.createElement('button');
-                        b.type = 'button';
-                        b.className = `btn btn-sm ${cardInterval === iv.code ? 'btn-active' : ''}`.trim();
-                        b.textContent = iv.label;
-                        b.setAttribute('aria-pressed', cardInterval === iv.code ? 'true' : 'false');
-                        b.addEventListener('click', () => {
-                            cardInterval = iv.code;
-                            prefs.krxInterval = iv.code;
-                            savePrefs();
-                            intervalGroup.querySelectorAll('button').forEach((other) => {
-                                const active = other === b;
-                                other.classList.toggle('btn-active', active);
-                                other.setAttribute('aria-pressed', active ? 'true' : 'false');
-                            });
-                            if (details.open) {
-                                QuoteAdapter.mountKrxCandleChart(advBox, item.symbol, cardInterval);
-                            }
-                        });
-                        intervalGroup.appendChild(b);
-                    });
+                const isSent = isSentimentSymbol(item.symbol);
+                const btnList = isSent ? SENTIMENT_RANGES : INTERVALS;
+                let cardParam = isSent ? (prefs.sentimentRange || '180') : (prefs.interval || 'D');
 
-                    const extWrap = document.createElement('div');
-                    extWrap.className = 'wl-chart-ext-links';
-                    [
+                btnList.forEach((iv) => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = `btn btn-sm ${cardParam === iv.code ? 'btn-active' : ''}`.trim();
+                    b.textContent = iv.label;
+                    b.setAttribute('aria-pressed', cardParam === iv.code ? 'true' : 'false');
+                    b.addEventListener('click', () => {
+                        cardParam = iv.code;
+                        if (isSent) prefs.sentimentRange = iv.code;
+                        else prefs.interval = iv.code;
+                        savePrefs();
+                        intervalGroup.querySelectorAll('button').forEach((other) => {
+                            const active = other === b;
+                            other.classList.toggle('btn-active', active);
+                            other.setAttribute('aria-pressed', active ? 'true' : 'false');
+                        });
+                        if (details.open) {
+                            QuoteAdapter.mountUnifiedChart(advBox, item.symbol, cardParam);
+                        }
+                    });
+                    intervalGroup.appendChild(b);
+                });
+
+                const extWrap = document.createElement('div');
+                extWrap.className = 'wl-chart-ext-links';
+                const extLinks = isKrx
+                    ? [
                         { label: '네이버 ↗', url: `https://m.stock.naver.com/domestic/stock/${encodeURIComponent(codeOnly)}/chart` },
                         { label: '토스 ↗', url: `https://tossinvest.com/stocks/A${encodeURIComponent(codeOnly)}` },
                         { label: 'TV ↗', url: `https://kr.tradingview.com/chart/?symbol=${encodeURIComponent(item.symbol)}` }
-                    ].forEach((lk) => {
-                        const a = document.createElement('a');
-                        a.className = 'wl-tv-ext-link';
-                        a.href = lk.url;
-                        a.target = '_blank';
-                        a.rel = 'noopener noreferrer';
-                        a.textContent = lk.label;
-                        extWrap.appendChild(a);
-                    });
-                    chartToolbar.appendChild(intervalGroup);
-                    chartToolbar.appendChild(extWrap);
-                } else {
-                    let cardInterval = prefs.interval;
-                    INTERVALS.forEach((iv) => {
-                        const b = document.createElement('button');
-                        b.type = 'button';
-                        b.className = `btn btn-sm ${cardInterval === iv.code ? 'btn-active' : ''}`.trim();
-                        b.textContent = iv.label;
-                        b.setAttribute('aria-pressed', cardInterval === iv.code ? 'true' : 'false');
-                        b.addEventListener('click', () => {
-                            cardInterval = iv.code;
-                            prefs.interval = iv.code;
-                            savePrefs();
-                            intervalGroup.querySelectorAll('button').forEach((other) => {
-                                const active = other === b;
-                                other.classList.toggle('btn-active', active);
-                                other.setAttribute('aria-pressed', active ? 'true' : 'false');
-                            });
-                            if (details.open) {
-                                QuoteAdapter.mountAdvancedChart(advBox, item.symbol, cardInterval);
-                            }
-                        });
-                        intervalGroup.appendChild(b);
-                    });
-
-                    const extLink = document.createElement('a');
-                    extLink.className = 'wl-tv-ext-link';
-                    extLink.href = `https://kr.tradingview.com/chart/?symbol=${encodeURIComponent(item.symbol)}`;
-                    extLink.target = '_blank';
-                    extLink.rel = 'noopener noreferrer';
-                    extLink.textContent = 'TradingView 크게 보기 ↗';
-
-                    chartToolbar.appendChild(intervalGroup);
-                    chartToolbar.appendChild(extLink);
-                }
+                    ]
+                    : (item.symbol === 'SENTIMENT:CNN_FNG'
+                        ? [{ label: 'CNN 원문 ↗', url: 'https://edition.cnn.com/markets/fear-and-greed' }]
+                        : (item.symbol === 'SENTIMENT:CRYPTO_FNG'
+                            ? [{ label: 'Alternative.me ↗', url: 'https://alternative.me/crypto/fear-and-greed-index/' }]
+                            : [{ label: 'TV ↗', url: `https://kr.tradingview.com/chart/?symbol=${encodeURIComponent(item.symbol)}` }]));
+                extLinks.forEach((lk) => {
+                    const a = document.createElement('a');
+                    a.className = 'wl-tv-ext-link';
+                    a.href = lk.url;
+                    a.target = '_blank';
+                    a.rel = 'noopener noreferrer';
+                    a.textContent = lk.label;
+                    extWrap.appendChild(a);
+                });
+                chartToolbar.appendChild(intervalGroup);
+                chartToolbar.appendChild(extWrap);
 
                 panel.appendChild(chartToolbar);
                 panel.appendChild(advBox);
 
                 const mountChart = () => {
-                    if (isKrx) {
-                        QuoteAdapter.mountKrxCandleChart(advBox, item.symbol, prefs.krxInterval || 'D');
-                    } else {
-                        QuoteAdapter.mountAdvancedChart(advBox, item.symbol, prefs.interval);
-                    }
+                    const p = isSent ? (prefs.sentimentRange || '180') : (prefs.interval || 'D');
+                    QuoteAdapter.mountUnifiedChart(advBox, item.symbol, p);
                 };
 
                 details.appendChild(panel);
