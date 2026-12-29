@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>딥다이브 · AI 해킹 쇼크와 보안주 폭등 — 글로벌 플랫폼화 승자와 국내 수혜주</title>
+    <style>
+        @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body {
+            margin: 0;
+            padding: 0;
+            background: #f4f5f7;
+            color: #0f172a;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.72;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+        .wrap { max-width: 780px; margin: 0 auto; padding: 26px 18px 50px; }
+        .masthead {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            padding: 4px 2px 18px;
+            border-bottom: 2px solid #0f172a;
+            margin-bottom: 18px;
+        }
+        .kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 10.5px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #0f172a;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+        .topic-badge {
+            background: #0f172a;
+            color: #ffffff;
+            padding: 2px 7px;
+            border-radius: 5px;
+            letter-spacing: 0.2px;
+        }
+        h1 { margin: 0; font-size: clamp(22px, 3.2vw, 27px); font-weight: 800; letter-spacing: -0.6px; line-height: 1.28; word-break: keep-all; }
+        .subtitle { margin-top: 7px; font-size: 14px; color: #475569; font-weight: 500; word-break: keep-all; }
+        .meta { margin-top: 6px; font-size: 12px; color: #64748b; font-variant-numeric: tabular-nums; }
+        .head-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .nav-link {
+            font-size: 12px;
+            font-weight: 700;
+            color: #0f172a;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 6px 11px;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .nav-link:hover { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+        .archive-select {
+            appearance: none;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 6px 26px 6px 10px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            color: #0f172a;
+            cursor: pointer;
+            background-image: linear-gradient(45deg, transparent 50%, #475569 50%), linear-gradient(135deg, #475569 50%, transparent 50%);
+            background-position: calc(100% - 13px) 50%, calc(100% - 8px) 50%;
+            background-size: 4.5px 4.5px, 4.5px 4.5px;
+            background-repeat: no-repeat;
+        }
+        .card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 20px 24px;
+            margin-bottom: 16px;
+            box-shadow: 0 8px 24px -14px rgba(15, 23, 42, 0.08);
+        }
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 14px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 12px;
+        }
+        .card-title svg { width: 16px; height: 16px; color: #0f172a; flex-shrink: 0; }
+        .bullets { list-style: none; margin: 0; padding: 0; font-size: 14.3px; color: #334155; }
+        .bullets li { position: relative; padding-left: 16px; margin-bottom: 9px; word-break: keep-all; }
+        .bullets li:last-child { margin-bottom: 0; }
+        .bullets li::before {
+            content: '';
+            position: absolute;
+            left: 2px;
+            top: 11px;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #0f172a;
+        }
+        .tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            color: #0f172a;
+            background: #f1f5f9;
+            padding: 1px 6px;
+            border-radius: 5px;
+            margin-right: 6px;
+        }
+        .img-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 18px;
+            box-shadow: 0 8px 24px -14px rgba(15, 23, 42, 0.08);
+        }
+        .img-card img { display: block; width: 100%; height: auto; }
+        .sec-kicker {
+            font-size: 10.5px;
+            font-weight: 800;
+            letter-spacing: 0.9px;
+            color: #2563eb;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+        .sec-heading { margin: 0 0 10px; font-size: 17px; font-weight: 800; letter-spacing: -0.35px; color: #0f172a; line-height: 1.35; }
+        .sec-body { margin: 0; font-size: 14.5px; color: #334155; word-break: keep-all; }
+        .callout {
+            margin-top: 14px;
+            padding: 12px 15px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 3.5px solid #0f172a;
+            border-radius: 10px;
+            font-size: 13.6px;
+            font-weight: 600;
+            color: #0f172a;
+            word-break: keep-all;
+        }
+        .bb-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+        .bb-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-top: 3.5px solid #0f172a;
+            border-radius: 14px;
+            padding: 16px 18px;
+        }
+        .bb-bull { border-top-color: #dc2626; background: #fffafa; }
+        .bb-bear { border-top-color: #2563eb; background: #f8fbff; }
+        .bb-title { font-size: 13.5px; font-weight: 800; margin-bottom: 9px; }
+        .bb-bull .bb-title { color: #b91c1c; }
+        .bb-bear .bb-title { color: #1d4ed8; }
+        .bb-card ul { margin: 0; padding-left: 17px; font-size: 13.5px; color: #334155; line-height: 1.6; }
+        .bb-card li { margin-bottom: 6px; word-break: keep-all; }
+        .bb-card li:last-child { margin-bottom: 0; }
+        .wrap b { color: #0f172a; font-weight: 800; border-bottom: 2px solid #cbd5e1; padding: 0 1px; }
+        .foot { font-size: 11.5px; color: #94a3b8; padding: 10px 2px 0; border-top: 1px solid #e2e8f0; line-height: 1.65; }
+        @media (max-width: 640px) {
+            .wrap { padding: 18px 14px 36px; }
+            .card { padding: 18px; }
+            .bb-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+<!-- WER_SITE_NAV_START -->
+<style>
+  .wer-site-nav {
+    max-width: 780px;
+    margin: 0 auto 14px;
+    padding: 2px 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  .wer-site-nav::-webkit-scrollbar { display: none; }
+  .wer-nav-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 5.5px 11.5px;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.25;
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+  }
+  .wer-nav-pill:hover { background: #e2e8f0; color: #0f172a; border-color: #94a3b8; }
+  .wer-nav-pill.is-active { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+  @media print { .wer-site-nav { display: none !important; } }
+</style>
+<nav class="wer-site-nav" aria-label="리포트 메뉴">
+    <a class="wer-nav-pill" href="../reports/index.html">전체 허브</a>
+    <a class="wer-nav-pill" href="../index.html">주간 리포트</a>
+    <a class="wer-nav-pill" href="../daily/index.html">일간 브리프</a>
+    <a class="wer-nav-pill is-active" href="../deepdive/index.html" aria-current="page">딥다이브</a>
+    <a class="wer-nav-pill" href="../booklet/index.html">소책자</a>
+    <a class="wer-nav-pill" href="../risk/index.html">리스크 워치</a>
+</nav>
+<!-- WER_SITE_NAV_END -->
+
+        <header class="masthead">
+            <div style="flex:1;min-width:260px;">
+                <div class="kicker"><span>Deep Dive</span><span class="topic-badge">정보보안</span></div>
+                <h1>AI 해킹 쇼크와 보안주 폭등 — 글로벌 플랫폼화 승자와 국내 수혜주</h1>
+                <div class="subtitle">글자 대신 차트 3장으로 보는 2026년 정보보안 리레이팅과 단기 과열 구간</div>
+                <div class="meta">2026-12-23 기준 · 2026-12-23 18:38 KST</div>
+            </div>
+            <div class="head-actions">
+                
+                <select id="deepdive-archive-select" class="archive-select" aria-label="지난 딥다이브 이동">
+                    
+                    <option value="2026_12_23_kospi_foreign_outflow" >2026-12-23 · kospi_foreign_outflow</option>
+                    
+                    <option value="2026_12_23_cybersecurity_market_invest" selected>2026-12-23 · 정보보안</option>
+                    
+                </select>
+                
+                <a class="nav-link" href="../daily/index.html">일간 브리프</a>
+                <a class="nav-link" href="../index.html">주간 리포트</a>
+            </div>
+        </header>
+
+        <section class="card">
+            <div class="card-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="2.5 12 7 12 10 5 14 19 17 12 21.5 12"/></svg>
+                핵심 3줄 요약
+            </div>
+            <ul class="bullets">
+                
+                <li><span class="tag">촉발</span>국내외 연쇄 해킹 + <b>자율형 에이전트 AI 공격(AOF)</b> + PQC·공시 규제가 한꺼번에 겹쳤습니다.</li>
+                
+                <li><span class="tag">승자</span>가트너 <b>$240B</b> 시장에서 단일 도구보다 통합 <b>플랫폼화(Platformization)</b> 대형주가 예산을 흡수 중입니다.</li>
+                
+                <li><span class="tag">주의</span>아래 차트처럼 미국·국내 모두 11~12월 수직 상승해 <b>2027년 수주·실적 검증</b>이 필수 구간입니다.</li>
+                
+            </ul>
+        </section>
+
+        
+        <div class="img-card">
+            <img src="charts/2026_12_23_cybersecurity_market_invest/deepdive_card.png" alt="AI 해킹 쇼크와 보안주 폭등 — 글로벌 플랫폼화 승자와 국내 수혜주 핵심 지표 카드">
+        </div>
+        
+
+        
+        <div class="img-card">
+            <img src="charts/2026_12_23_cybersecurity_market_invest/deepdive_trend.png" alt="AI 해킹 쇼크와 보안주 폭등 — 글로벌 플랫폼화 승자와 국내 수혜주 누적 수익률 차트">
+        </div>
+        
+
+        
+        <div class="img-card">
+            <img src="charts/2026_12_23_cybersecurity_market_invest/deepdive_bar.png" alt="AI 해킹 쇼크와 보안주 폭등 — 글로벌 플랫폼화 승자와 국내 수혜주 수익률 비교 차트">
+        </div>
+        
+
+        
+        <article class="card">
+            <div class="sec-kicker">01 WHY NOW</div>
+            <h2 class="sec-heading">사고 · AI 공격 · 규제가 동시에 터졌다</h2>
+            <p class="sec-body" style="margin-bottom:10px;">단순 테마 순환이 아니라 보안이 <b>미룰 수 없는 법정·생존 예산</b>으로 바뀐 분기였습니다.</p>
+            
+            <ul class="bullets" style="font-size:14px;">
+                
+                <li><b>연쇄 사고:</b> 국내 금융사·공공기관(한전·금융보안원 등)과 해외 기관(미 CIA·유럽 은행) 침해사고가 잇따랐습니다.</li>
+                
+                <li><b>기술·규제:</b> CISA 경고 자율형 AI 공격(ARTEX 등)과 NSA PQC 권고, 국내 2027년 공시 의무화가 겹쳤습니다.</li>
+                
+            </ul>
+            
+            
+        </article>
+        
+        <article class="card">
+            <div class="sec-kicker">02 PLATFORMIZATION</div>
+            <h2 class="sec-heading">승자는 하나: 단일 도구보다 통합 플랫폼</h2>
+            <p class="sec-body" style="margin-bottom:10px;">보안 소프트웨어(전체 50.5%, 약 $121B)에서 <b>벤더 통합 효과</b>가 독식으로 이어집니다.</p>
+            
+            <ul class="bullets" style="font-size:14px;">
+                
+                <li><b>교체 비용:</b> 네트워크·클라우드·엔드포인트·ID를 묶은 대형사가 가격 결정력과 AI 모듈 추가 매출을 동시에 흡수합니다.</li>
+                
+                <li><b>국내 온도 차:</b> 국내 보안주는 해외 확장력이 작아 규제·공시 기대가 실제 체급보다 빠르게 주가에 반영됐습니다.</li>
+                
+            </ul>
+            
+            
+        </article>
+        
+        <article class="card">
+            <div class="sec-kicker">03 OVERHEATING CHECK</div>
+            <h2 class="sec-heading">차트가 경고하는 것: 1개월 수직 급등</h2>
+            <p class="sec-body" style="margin-bottom:10px;">위 선·막대 차트처럼 미국·국내 모두 <b>11~12월 단기 쏠림</b>이 뚜렷합니다.</p>
+            
+            <ul class="bullets" style="font-size:14px;">
+                
+                <li><b>국내 과열:</b> 최근 1개월 급등(진한 빨강 배지)은 2027년 수주 기대를 선반영해 사고 이슈 소강 시 변동성이 큽니다.</li>
+                
+                <li><b>고금리 변수:</b> 미 10년물 국채금리 5.0%대에서는 고멀티플 SW가 실적 실망에 민감하게 반응합니다.</li>
+                
+            </ul>
+            
+            
+        </article>
+        
+
+        
+        <div class="bb-grid">
+            <div class="bb-card bb-bull">
+                <div class="bb-title">상방 시나리오 (추세 지속)</div>
+                <ul>
+                    
+                    <li>에이전트 AI 확산 → NHI·AI SecOps 모듈 매출 본격화</li>
+                    
+                    <li>2027 상장사 공시 의무화 → 국내 보안·관제 필수 발주 증가</li>
+                    
+                    <li>FIPS 203/204/205 기반 다년 PQC 인프라 교체 사이클 가동</li>
+                    
+                </ul>
+            </div>
+            <div class="bb-card bb-bear">
+                <div class="bb-title">하방 시나리오 (과열 조정)</div>
+                <ul>
+                    
+                    <li>단기 급등 종목의 실제 수주·실적 증가 속도 기대 미달</li>
+                    
+                    <li>미 10년물 5%대 고착 → 고밸류 보안 SW 멀티플 압박</li>
+                    
+                    <li>글로벌 빅벤더의 아시아 진출로 국내 기업 점유율 경쟁 심화</li>
+                    
+                </ul>
+            </div>
+        </div>
+        
+
+        
+        <section class="card">
+            <div class="card-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+                앞으로 확인할 체크포인트
+            </div>
+            <ul class="bullets">
+                
+                <li><span class="tag">빅벤더 실적</span>PANW·CRWD·FTNT·ZS의 AI 보안·통합 계약(RPO/ARR) 성장률 확인.</li>
+                
+                <li><span class="tag">2027 공시 실측</span>국내 상장사 정보보호 투자 공시가 실제 보안사 수주로 이어지는 속도 점검.</li>
+                
+                <li><span class="tag">수급 진정</span>1개월 급등주의 거래량 감소 및 지지선 안착 여부 확인 후 접근.</li>
+                
+            </ul>
+        </section>
+        
+
+        <footer class="foot">
+            참고 출처: Yahoo Finance 실측 시계열(미 ~12/21, 국내 ~12/23), Gartner 2026 전망, CISA·NSA 권고 및 국내 보도 종합<br>
+            면책 안내: 본 리포트는 공개 자료와 시장 데이터를 재구성한 개인 기록·정보 제공용 분석 노트이며, 투자 권유가 아닙니다.
+        </footer>
+    </div>
+    <script>
+        (function () {
+            const sel = document.getElementById('deepdive-archive-select');
+            if (sel) {
+                sel.addEventListener('change', function () {
+                    if (!this.value) return;
+                    window.location.href = 'report_' + this.value + '.html';
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

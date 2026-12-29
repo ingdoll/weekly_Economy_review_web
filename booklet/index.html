@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026–2027 정보보안 산업 심층 소책자 · 심층 소책자</title>
+    <style>
+        @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body {
+            margin: 0;
+            padding: 0;
+            background: #f4f5f7;
+            color: #0f172a;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.72;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+        .shell {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 24px 18px 56px;
+            display: grid;
+            grid-template-columns: 256px minmax(0, 1fr);
+            gap: 24px;
+            align-items: start;
+        }
+        /* Sticky Sidebar */
+        .sidebar {
+            position: sticky;
+            top: 20px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 18px 16px 16px;
+            box-shadow: 0 8px 24px -16px rgba(15, 23, 42, 0.1);
+        }
+        .sb-kicker {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            color: #64748b;
+            margin-bottom: 8px;
+        }
+        .sb-badge {
+            background: #0f172a;
+            color: #ffffff;
+            padding: 2px 6.5px;
+            border-radius: 4px;
+            letter-spacing: 0.2px;
+        }
+        .sb-title {
+            font-size: 15.2px;
+            font-weight: 800;
+            line-height: 1.35;
+            letter-spacing: -0.35px;
+            color: #0f172a;
+            margin: 0 0 6px;
+            word-break: keep-all;
+        }
+        .sb-meta {
+            font-size: 11.4px;
+            color: #64748b;
+            font-variant-numeric: tabular-nums;
+            margin-bottom: 12px;
+        }
+        .progress-wrap {
+            margin-bottom: 14px;
+        }
+        .progress-head {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: 700;
+            color: #475569;
+            margin-bottom: 5px;
+            font-variant-numeric: tabular-nums;
+        }
+        .progress-track {
+            width: 100%;
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #0f172a, #2563eb);
+            border-radius: 999px;
+            width: 20%;
+            transition: width 0.25s ease;
+        }
+        .toc-list {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-bottom: 14px;
+        }
+        .toc-btn {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            width: 100%;
+            text-align: left;
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 9px;
+            padding: 8px 9px;
+            font-family: inherit;
+            font-size: 12.4px;
+            font-weight: 600;
+            color: #475569;
+            cursor: pointer;
+            line-height: 1.35;
+            word-break: keep-all;
+            transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+        .toc-btn:hover {
+            background: #f8fafc;
+            color: #0f172a;
+        }
+        .toc-btn.active {
+            background: #0f172a;
+            color: #ffffff;
+            border-color: #0f172a;
+            font-weight: 700;
+        }
+        .toc-num {
+            flex-shrink: 0;
+            font-size: 10.5px;
+            font-weight: 800;
+            color: #64748b;
+            background: #f1f5f9;
+            border-radius: 4px;
+            padding: 1px 5px;
+            margin-top: 1px;
+            font-variant-numeric: tabular-nums;
+        }
+        .toc-btn.active .toc-num {
+            background: rgba(255, 255, 255, 0.18);
+            color: #ffffff;
+        }
+        .mode-toggle {
+            width: 100%;
+            display: flex;
+            background: #f1f5f9;
+            border-radius: 8px;
+            padding: 3px;
+            gap: 3px;
+            margin-bottom: 12px;
+        }
+        .mode-btn {
+            flex: 1;
+            border: 0;
+            background: transparent;
+            color: #475569;
+            font-family: inherit;
+            font-size: 11.4px;
+            font-weight: 700;
+            padding: 6px 4px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .mode-btn.active {
+            background: #ffffff;
+            color: #0f172a;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+        }
+        .sb-links {
+            display: flex;
+            gap: 6px;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 12px;
+        }
+        .sb-link {
+            flex: 1;
+            text-align: center;
+            font-size: 11.3px;
+            font-weight: 700;
+            color: #334155;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 7px;
+            padding: 6px 4px;
+            text-decoration: none;
+        }
+        .sb-link:hover { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+        .archive-select {
+            width: 100%;
+            margin-top: 8px;
+            appearance: none;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            padding: 6px 24px 6px 9px;
+            font-family: inherit;
+            font-size: 11.5px;
+            font-weight: 600;
+            color: #0f172a;
+            cursor: pointer;
+            background-image: linear-gradient(45deg, transparent 50%, #475569 50%), linear-gradient(135deg, #475569 50%, transparent 50%);
+            background-position: calc(100% - 12px) 50%, calc(100% - 7px) 50%;
+            background-size: 4px 4px, 4px 4px;
+            background-repeat: no-repeat;
+        }
+
+        /* Main content */
+        .main-col { min-width: 0; }
+        .chapter {
+            display: block;
+            margin-bottom: 24px;
+        }
+        body.page-mode .chapter {
+            display: none;
+        }
+        body.page-mode .chapter.active {
+            display: block;
+        }
+        .ch-header {
+            padding: 4px 2px 16px;
+            border-bottom: 2px solid #0f172a;
+            margin-bottom: 16px;
+        }
+        .ch-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.7px;
+            color: #2563eb;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+        .ch-pill {
+            background: #0f172a;
+            color: #ffffff;
+            padding: 2px 7px;
+            border-radius: 5px;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 0.2px;
+        }
+        .ch-title {
+            margin: 0;
+            font-size: clamp(22px, 3vw, 27px);
+            font-weight: 800;
+            letter-spacing: -0.6px;
+            line-height: 1.28;
+            word-break: keep-all;
+            color: #0f172a;
+        }
+        .ch-sub {
+            margin-top: 7px;
+            font-size: 14px;
+            color: #475569;
+            font-weight: 500;
+            word-break: keep-all;
+        }
+        .card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 20px 24px;
+            margin-bottom: 16px;
+            box-shadow: 0 8px 24px -16px rgba(15, 23, 42, 0.08);
+        }
+        .blk-heading {
+            margin: 0 0 11px;
+            font-size: 15.2px;
+            font-weight: 800;
+            color: #0f172a;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .blk-heading svg { width: 16px; height: 16px; color: #0f172a; flex-shrink: 0; }
+        .lead-p { margin: 0; font-size: 14.5px; color: #334155; word-break: keep-all; }
+        .bullets { list-style: none; margin: 0; padding: 0; font-size: 14.2px; color: #334155; }
+        .bullets li { position: relative; padding-left: 15px; margin-bottom: 9px; word-break: keep-all; }
+        .bullets li:last-child { margin-bottom: 0; }
+        .bullets li::before {
+            content: '';
+            position: absolute;
+            left: 1px;
+            top: 11px;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #0f172a;
+        }
+        .tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            color: #0f172a;
+            background: #f1f5f9;
+            padding: 1px 6.5px;
+            border-radius: 5px;
+            margin-right: 6px;
+        }
+        .img-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 16px;
+            box-shadow: 0 8px 24px -16px rgba(15, 23, 42, 0.08);
+        }
+        .img-card img { display: block; width: 100%; height: auto; }
+        .img-cap {
+            padding: 8px 16px;
+            font-size: 11.8px;
+            color: #64748b;
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+        }
+        .tbl-wrap { overflow-x: auto; }
+        .tbl-title { font-size: 13px; font-weight: 800; color: #0f172a; margin: 12px 0 7px; }
+        .tbl-title:first-child { margin-top: 0; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12.6px;
+            font-variant-numeric: tabular-nums;
+            margin-bottom: 6px;
+        }
+        th {
+            background: #f8fafc;
+            color: #334155;
+            font-weight: 800;
+            padding: 9px 10px;
+            border-top: 1.5px solid #0f172a;
+            border-bottom: 1px solid #cbd5e1;
+            white-space: nowrap;
+        }
+        td {
+            padding: 8.5px 10px;
+            border-bottom: 1px solid #e2e8f0;
+            color: #1e293b;
+            word-break: keep-all;
+            vertical-align: top;
+        }
+        tr:last-child td { border-bottom: 1px solid #cbd5e1; }
+        .tbl-note { font-size: 11.3px; color: #64748b; margin-top: 4px; }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 11px;
+        }
+        .info-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 13px 15px;
+            text-align: left;
+            color: inherit;
+            font-family: inherit;
+            transition: border-color 0.15s ease, transform 0.15s ease, background 0.15s ease;
+        }
+        button.info-card {
+            cursor: pointer;
+            width: 100%;
+        }
+        button.info-card:hover {
+            border-color: #0f172a;
+            background: #ffffff;
+            transform: translateY(-1px);
+        }
+        .ic-kicker { font-size: 10px; font-weight: 800; letter-spacing: 0.6px; color: #2563eb; margin-bottom: 4px; }
+        .ic-title { font-size: 13.8px; font-weight: 800; color: #0f172a; margin-bottom: 4px; line-height: 1.3; word-break: keep-all; }
+        .ic-desc { font-size: 12.6px; color: #475569; line-height: 1.48; word-break: keep-all; }
+        .ic-jump { display: inline-block; margin-top: 6px; font-size: 11px; font-weight: 800; color: #0f172a; }
+        .callout {
+            padding: 14px 17px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #0f172a;
+            border-radius: 10px;
+            font-size: 13.8px;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 16px;
+            word-break: keep-all;
+        }
+        .bb-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+        .bb-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-top: 3.5px solid #0f172a;
+            border-radius: 14px;
+            padding: 16px 18px;
+        }
+        .bb-bull { border-top-color: #dc2626; background: #fffafa; }
+        .bb-bear { border-top-color: #2563eb; background: #f8fbff; }
+        .bb-title { font-size: 13.6px; font-weight: 800; margin-bottom: 9px; }
+        .bb-bull .bb-title { color: #b91c1c; }
+        .bb-bear .bb-title { color: #1d4ed8; }
+        .bb-card ul { margin: 0; padding-left: 17px; font-size: 13.4px; color: #334155; line-height: 1.6; }
+        .bb-card li { margin-bottom: 6px; word-break: keep-all; }
+        .bb-card li:last-child { margin-bottom: 0; }
+        .step-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+        .step-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+            padding: 10px 12px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+        }
+        .step-num {
+            flex-shrink: 0;
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            background: #0f172a;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2px;
+            font-variant-numeric: tabular-nums;
+        }
+        .step-txt { font-size: 13.6px; color: #334155; line-height: 1.55; word-break: keep-all; }
+        .step-lbl { font-weight: 800; color: #0f172a; margin-right: 4px; }
+        .gl-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+        .gl-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 11px 13px;
+        }
+        .gl-term { font-size: 12.6px; font-weight: 800; color: #0f172a; margin-bottom: 3px; }
+        .gl-def { font-size: 12.2px; color: #475569; line-height: 1.48; word-break: keep-all; }
+        .main-col b { color: #0f172a; font-weight: 800; border-bottom: 1.5px solid #cbd5e1; padding: 0 1px; }
+
+        /* Pager */
+        .pager {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding-top: 8px;
+            margin-bottom: 18px;
+        }
+        body:not(.page-mode) .pager { display: none; }
+        .pg-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: inherit;
+            font-size: 12.8px;
+            font-weight: 700;
+            color: #0f172a;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 10px 16px;
+            cursor: pointer;
+            transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+        .pg-btn:hover:not(:disabled) {
+            background: #0f172a;
+            color: #ffffff;
+            border-color: #0f172a;
+        }
+        .pg-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+        .pg-status {
+            font-size: 12px;
+            font-weight: 700;
+            color: #64748b;
+            font-variant-numeric: tabular-nums;
+        }
+        .foot {
+            font-size: 11.4px;
+            color: #94a3b8;
+            padding: 12px 2px 0;
+            border-top: 1px solid #e2e8f0;
+            line-height: 1.65;
+        }
+
+        @media (max-width: 920px) {
+            .shell {
+                grid-template-columns: 1fr;
+                gap: 14px;
+                padding: 14px 12px 40px;
+            }
+            .sidebar {
+                position: sticky;
+                top: 0;
+                z-index: 20;
+                border-radius: 12px;
+                padding: 12px;
+            }
+            .sb-meta, .progress-wrap, .sb-links, .archive-select { display: none; }
+            .sb-title { font-size: 13.8px; margin-bottom: 8px; }
+            .toc-list {
+                flex-direction: row;
+                overflow-x: auto;
+                gap: 6px;
+                margin-bottom: 8px;
+                padding-bottom: 2px;
+            }
+            .toc-btn {
+                width: auto;
+                white-space: nowrap;
+                padding: 6px 10px;
+                font-size: 11.5px;
+                border-color: #e2e8f0;
+                background: #f8fafc;
+            }
+            .mode-toggle { margin-bottom: 0; }
+            .card { padding: 17px 16px; }
+            .info-grid, .bb-grid, .gl-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body class="page-mode">
+<!-- WER_SITE_NAV_START -->
+<style>
+  .wer-site-nav {
+    max-width: 1120px;
+    margin: 0 auto 14px;
+    padding: 14px 18px 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  .wer-site-nav::-webkit-scrollbar { display: none; }
+  .wer-nav-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 5.5px 11.5px;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.25;
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+  }
+  .wer-nav-pill:hover { background: #e2e8f0; color: #0f172a; border-color: #94a3b8; }
+  .wer-nav-pill.is-active { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+  @media print { .wer-site-nav { display: none !important; } }
+</style>
+<nav class="wer-site-nav" aria-label="리포트 메뉴">
+    <a class="wer-nav-pill" href="../reports/index.html">전체 허브</a>
+    <a class="wer-nav-pill" href="../index.html">주간 리포트</a>
+    <a class="wer-nav-pill" href="../daily/index.html">일간 브리프</a>
+    <a class="wer-nav-pill" href="../deepdive/index.html">딥다이브</a>
+    <a class="wer-nav-pill is-active" href="../booklet/index.html" aria-current="page">소책자</a>
+    <a class="wer-nav-pill" href="../risk/index.html">리스크 워치</a>
+</nav>
+<!-- WER_SITE_NAV_END -->
+
+    <div class="shell">
+        <aside class="sidebar" aria-label="소책자 목차">
+            <div class="sb-kicker">
+                <span>Booklet</span>
+                <span class="sb-badge">정보보안 산업</span>
+            </div>
+            <div class="sb-title">2026–2027 정보보안 산업 심층 소책자</div>
+            <div class="sb-meta">2026-12-23 기준 · 2026-12-24 10:10 KST</div>
+
+            <div class="progress-wrap">
+                <div class="progress-head">
+                    <span>진행률</span>
+                    <span id="progress-label">1 / 5</span>
+                </div>
+                <div class="progress-track">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+            </div>
+
+            <nav class="toc-list" id="toc-list">
+                
+                <button type="button" class="toc-btn active" data-ch="1">
+                    <span class="toc-num">1</span>
+                    <span>1. 핵심 요약</span>
+                </button>
+                
+                <button type="button" class="toc-btn" data-ch="2">
+                    <span class="toc-num">2</span>
+                    <span>2. 시장 · 밸류에이션</span>
+                </button>
+                
+                <button type="button" class="toc-btn" data-ch="3">
+                    <span class="toc-num">3</span>
+                    <span>3. AI 보안 · 제로트러스트</span>
+                </button>
+                
+                <button type="button" class="toc-btn" data-ch="4">
+                    <span class="toc-num">4</span>
+                    <span>4. PQC · 한국 규제</span>
+                </button>
+                
+                <button type="button" class="toc-btn" data-ch="5">
+                    <span class="toc-num">5</span>
+                    <span>5. 시나리오 · 용어사전</span>
+                </button>
+                
+            </nav>
+
+            <div class="mode-toggle" role="group" aria-label="보기 모드">
+                <button type="button" id="btn-mode-page" class="mode-btn active">페이지 모드</button>
+                <button type="button" id="btn-mode-scroll" class="mode-btn">전체 스크롤</button>
+            </div>
+
+            <div class="sb-links">
+                <a class="sb-link" href="../daily/index.html">일간 브리프</a>
+                <a class="sb-link" href="../index.html">주간 리포트</a>
+            </div>
+            
+        </aside>
+
+        <main class="main-col">
+            
+            <section class="chapter active" id="ch-1" data-ch="1">
+                <header class="ch-header">
+                    <div class="ch-kicker">
+                        <span class="ch-pill">CHAPTER 01 / 05</span>
+                        <span>EXECUTIVE BRIEF</span>
+                    </div>
+                    <h1 class="ch-title">1장 · 핵심 요약: 왜 지금 정보보안인가</h1>
+                    <div class="ch-sub">산업 트렌드·종목 밸류에이션·기술·규제를 한눈에 보는 1페이지 출발점</div>
+                </header>
+
+                
+                
+                <div class="card">
+                    
+                    <h2 class="blk-heading">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="2.5 12 7 12 10 5 14 19 17 12 21.5 12"/></svg>
+                        3줄 Executive Summary
+                    </h2>
+                    
+                    
+                    <ul class="bullets">
+                        
+                        <li><span class="tag">촉발 요인</span>2026년 하반기 국내외 연쇄 침해사고, <b>자율형 에이전트 AI 공격(AOF)</b> 등장, <b>양자내성암호(PQC)·2027년 공시 의무화</b>가 동시에 겹치며 보안이 ‘미룰 수 없는 법정·생존 예산’으로 격상됐습니다.</li>
+                        
+                        <li><span class="tag">시장·승자</span>가트너 전망 2026년 글로벌 보안 지출은 <b>약 2,400억 달러(+12.5~15%)</b>이며, 단일 포인트 솔루션보다 통합 <b>플랫폼화(Platformization)</b>와 AI·제로트러스트 역량을 갖춘 대형 벤더가 시장을 흡수 중입니다.</li>
+                        
+                        <li><span class="tag">투자 유의</span>미국 대표주(<b>PANW</b> YTD +167.79%)와 국내 급등주(<b>안랩</b> 1M +192.18%·<b>지니언스</b> +85.88%) 모두 11~12월 수직 상승해, 추격 매수보다 <b>2027년 실제 수주·실적 전환 속도 검증</b>이 우선입니다.</li>
+                        
+                    </ul>
+                </div>
+
+                
+                
+                
+                    
+                    <figure class="img-card" style="margin-left:0;margin-right:0;">
+                        <img src="charts/2026_12_23_cybersecurity/cover_kpi.png" alt="2026–2027 정보보안 섹터 핵심 지표 스냅샷 (가트너 2026 전망 · 미국 12/21 및 국내 12/23 종가 기준)">
+                        <figcaption class="img-cap">2026–2027 정보보안 섹터 핵심 지표 스냅샷 (가트너 2026 전망 · 미국 12/21 및 국내 12/23 종가 기준)</figcaption>
+                    </figure>
+                    
+
+                
+                
+                
+                <div class="card">
+                    
+                    <h2 class="blk-heading">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="2.5 12 7 12 10 5 14 19 17 12 21.5 12"/></svg>
+                        2026년 하반기 3대 촉발 요인
+                    </h2>
+                    
+                    
+                    <ul class="bullets">
+                        
+                        <li><span class="tag">01 연쇄 사고</span>국내 금융사·공공기관(한전·금융보안원 등) 침해사고와 해외 주요 기관(미 CIA·ODNI 비기밀 노출, 유럽 은행 해킹)이 잇따르며 보안 경계감이 최고조에 달했습니다.</li>
+                        
+                        <li><span class="tag">02 AI 공격 현실화</span>미 CISA가 경고한 오픈소스 자율 침투 도구(<b>ARTEX</b>·<b>PentAGI</b>·<b>Cairn</b>·<b>HexStrike</b>·<b>CyberStrikeAI</b>)가 정찰~권한상승 시간을 수주에서 수분~수시간으로 압축하며 기존 사람 속도 관제(SOC)의 한계를 드러냈습니다.</li>
+                        
+                        <li><span class="tag">03 규제·암호 강제화</span>미 NSA 암호 현대화 권고·NIST <b>IR 8547</b> 전환 시한과 국내 망분리 완화 이후의 사후 통제 강화·<b>2027년 상장사 전체 정보보호 공시 의무화</b>가 구조적 예산을 창출하고 있습니다.</li>
+                        
+                    </ul>
+                </div>
+
+                
+                
+                
+                <div class="card">
+                    <h2 class="blk-heading">소책자 구성 (클릭하여 해당 장으로 이동)</h2>
+                    <div class="info-grid">
+                        
+                        
+                        <button type="button" class="info-card js-jump-ch" data-target="2">
+                            <div class="ic-kicker">CHAPTER 02</div>
+                            <div class="ic-title">글로벌·국내 시장과 밸류에이션</div>
+                            <div class="ic-desc">$240B 지출 구조, YTD 선·막대 비교 차트, 미국 ETF·빅5 및 국내 3사 실적·수급 체크</div>
+                            <span class="ic-jump">이 장으로 이동 →</span>
+                        </button>
+                        
+                        
+                        
+                        <button type="button" class="info-card js-jump-ch" data-target="3">
+                            <div class="ic-kicker">CHAPTER 03</div>
+                            <div class="ic-title">기술 대전환: AI 보안 · 제로트러스트</div>
+                            <div class="ic-desc">AOF·MCP·NHI 위협 구조, Agentic SecOps 아키텍처 도표, ZTA 비교표 및 수익 모델 매핑</div>
+                            <span class="ic-jump">이 장으로 이동 →</span>
+                        </button>
+                        
+                        
+                        
+                        <button type="button" class="info-card js-jump-ch" data-target="4">
+                            <div class="ic-kicker">CHAPTER 04</div>
+                            <div class="ic-title">규제·암호: PQC · 망분리 · N2SF</div>
+                            <div class="ic-desc">듀얼트랙 로드맵 도표, NIST FIPS 203/204/205, 마이그레이션 4단계 및 한국 규제 변천사</div>
+                            <span class="ic-jump">이 장으로 이동 →</span>
+                        </button>
+                        
+                        
+                        
+                        <button type="button" class="info-card js-jump-ch" data-target="5">
+                            <div class="ic-kicker">CHAPTER 05</div>
+                            <div class="ic-title">양면 시나리오 · 체크리스트 · 용어사전</div>
+                            <div class="ic-desc">상방/하방 시나리오 대비, 2027년 핵심 모니터링 포인트 3건, 필수 보안 용어 8종 정리</div>
+                            <span class="ic-jump">이 장으로 이동 →</span>
+                        </button>
+                        
+                        
+                    </div>
+                </div>
+
+                
+                
+            </section>
+            
+            <section class="chapter" id="ch-2" data-ch="2">
+                <header class="ch-header">
+                    <div class="ch-kicker">
+                        <span class="ch-pill">CHAPTER 02 / 05</span>
+                        <span>MARKET &amp; VALUATION</span>
+                    </div>
+                    <h1 class="ch-title">2장 · 글로벌·국내 시장과 밸류에이션</h1>
+                    <div class="ch-sub">가트너 $240B 보안 예산 흐름과 미국·국내 대표 종목의 2026년 리레이팅 해부</div>
+                </header>
+
+                
+                
+                <div class="card">
+                    <h2 class="blk-heading">글로벌 지출 구조: 보안 SW가 절반을 차지</h2>
+                    <p class="lead-p">가트너 전망 기준 2026년 글로벌 정보보안 지출은 <b>약 2,400억 달러</b>(전년 2,130억 달러 대비 <b>+12.5~15%</b>)입니다. 세부 비중은 <b>보안 SW 1,212억 달러(50.5%)</b>, 보안 서비스 <b>928억 달러</b>, 네트워크 보안 <b>258억 달러</b>로 구성되며, 예산 성장은 소프트웨어와 통합 플랫폼 영역에 집중되고 있습니다.</p>
+                </div>
+
+                
+                
+                
+                    
+                    <figure class="img-card" style="margin-left:0;margin-right:0;">
+                        <img src="charts/2026_12_23_cybersecurity/market_trend.png" alt="2026년 미국·국내 정보보안 대표 종목 및 ETF 누적 수익률 추이 (YTD %)">
+                        <figcaption class="img-cap">2026년 미국·국내 정보보안 대표 종목 및 ETF 누적 수익률 추이 (YTD %)</figcaption>
+                    </figure>
+                    
+                    <figure class="img-card" style="margin-left:0;margin-right:0;">
+                        <img src="charts/2026_12_23_cybersecurity/peer_bar.png" alt="글로벌 vs 국내 보안주 YTD · 최근 1개월(1M) 수익률 비교 (진한 빨강 배지: 1M +40% 이상 단기 과열 유의)">
+                        <figcaption class="img-cap">글로벌 vs 국내 보안주 YTD · 최근 1개월(1M) 수익률 비교 (진한 빨강 배지: 1M +40% 이상 단기 과열 유의)</figcaption>
+                    </figure>
+                    
+
+                
+                
+                
+                <div class="card">
+                    
+                    <h2 class="blk-heading">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="10" x2="9" y2="20"/></svg>
+                        미국 · 국내 핵심 종목 및 ETF 비교
+                    </h2>
+                    
+                    
+                    <div class="tbl-title">미국 보안 ETF &amp; 글로벌 핵심 기업 (2026-12-21 종가 기준)</div>
+                    <div class="tbl-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    
+                                    <th style="text-align:left;">티커 / 종목</th>
+                                    
+                                    <th style="text-align:right;">종가 (USD)</th>
+                                    
+                                    <th style="text-align:right;">1M 수익률</th>
+                                    
+                                    <th style="text-align:right;">YTD 수익률</th>
+                                    
+                                    <th style="text-align:right;">시가총액</th>
+                                    
+                                    <th style="text-align:left;">핵심 포지션</th>
+                                    
+                                </tr>
+                            </thead>
+                            <tbody>
+                                
+                                <tr>
+                                    
+                                    <td style="text-align:left;"><b>CIBR</b> (ETF)</td>
+                                    
+                                    <td style="text-align:right;">118.00</td>
+                                    
+                                    <td style="text-align:right;">+22.53%</td>
+                                    
+                                    <td style="text-align:right;">+65.68%</td>
+                                    
+                                    <td style="text-align:right;">-</td>
+                                    
+                                    <td style="text-align:left;">나스닥 사이버보안 대표 대형주 분산</td>
+                                    
+                                </tr>
+                                
+                                <tr>
+                                    
+                                    <td style="text-align:left;"><b>HACK</b> (ETF)</td>
+                                    
+                                    <td style="text-align:right;">150.75</td>
+                                    
+                                    <td style="text-align:right;">+24.34%</td>
+                                    
+                                    <td style="text-align:right;">+87.57%</td>
+                                    
+                                    <td style="text-align:right;">-</td>
+                                    
+                                    <td style="text-align:left;">글로벌 보안 SW·인프라 균형</td>
+                                    
+                                </tr>
+                                
+                                <tr>
+                                    
+                                    <td style="text-align:left;"><b>BUG</b> (ETF)</td>
+                                    
+                                    <td style="text-align:right;">60.46</td>
+                                    
+                                    <td style="text-align:right;">+27.47%</td>
+                                    
+                                    <td style="text-align:right;">+98.49%</td>
+                                    
+                                    <td style="text-align:right;">-</td>
+                                    
+                                    <td style="text-align:left;">순수 사이버보안 고성장주 집중</td>
+                                    
+                                </tr>
+                                
+                                <tr>
+                                    
+                                    <td style="text-align:left;"><b>PANW</b> (Palo Alto)</td>
+                                    
+                                    <td style="text-align:right;">493.26</td>
+                                    
+                                    <td style="text-align:right;">+36.36%</td>
+                                    
+                                    <td style="text-align:right;">+167.79%</td>
+                                    
+                                    <td style="text-align:right;">$404.7B</td>
+                                    
+                                    <td style="text-align:left;">플랫폼화(네트워크·클라우드·SecOps) 1위</td>
+                                    
+                                </tr>
+                                
+                                <tr>
+                                    
+                                    <td style="text-align:left;"><b>CRWD</b> (CrowdStrike)</td>
+                                    
+                                    <td style="text-align:right;">256.12</td>
+                                    
+                                    <td style="text-align:right;">+5.20%</td>
+                                    
+                                    <td style="text-align:right;">+118.55%</td>
+                                    
+                                    <td style="text-align:right;">$261.2B</td>
+                                    
+                                    <td style="text-align:left;">엔드포인트·CNAPP·ID 보호 확장</td>
+                                    
+                                </tr>
+                                
+                                <tr>
+                                    
+                                    <td style="text-align:left;"><b>FTNT</b> (Fortinet)</td>
+                                    
+                                    <td style="text-align:right;">195.13</td>
+                                    
+                                    <td style="text-align:right;">+48.43%</td>
+                                    
+                                    <td style="text-align:right;">+145.72%</td>
+                                    
+                                    <td style="text-align:right;">$144.5B</td>
+                                    
+                                    <td style="text-align:left;">ASIC 기반 네트워크 보안·SASE</td>
+                                    
+                                </tr>
+                                
+                                <tr>
+                                    
+                                    <td style="text-align:left;"><b>NET</b> (Cloudflare)</td>
+                                    
+                                    <td style="text-align:right;">398.00</td>
+                                    
+                                    <td style="text-align:right;">+31.06%</td>
+                                    
+                                    <td style="text-align:right;">+101.88%</td>
+                                    
+                                    <td style="text-align:right;">$139.3B</td>
+                                    
+                                    <td style="text-align:left;">글로벌 엣지 보안·제로트러스트·PQC 전환</td>
+                                    
+                                </tr>
+                                
+                                <tr>
+                                    
+                                    <td style="text-align:left;"><b>ZS</b> (Zscaler)</td>
+                                    
+                                    <td style="text-align:right;">286.19</td>
+                                    
+                                    <td style="text-align:right;">+39.12%</td>
+                                    
+                                    <td style="text-align:right;">+27.24%</td>
+                                    
+                                    <td style="text-align:right;">$46.4B</td>
+                                    
+                                    <td style="text-align:left;">클라우드 네이티브 ZTNA·SASE 선두</td>
+                                    
+                                </tr>
+                                
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    
+                    <div class="tbl-title">국내 대표 보안주 (2026-12-23 KRX 기준)</div>
+                    <div class="tbl-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    
+                                    <th style="text-align:left;">티커 / 종목</th>
+                                    
+                                    <th style="text-align:right;">종가 (KRW)</th>
+                                    
+                                    <th style="text-align:right;">1M 수익률</th>
+                                    
+                                    <th style="text-align:right;">YTD 수익률</th>
+                                    
+                                    <th style="text-align:right;">시가총액</th>
+                                    
+                                    <th style="text-align:left;">핵심 포지션</th>
+                                    
+                                </tr>
+                            </thead>
+                            <tbody>
+                                
+                                <tr>
+                                    
+                                    <td style="text-align:left;"><b>안랩</b> (053800.KQ)</td>
+                                    
+                                    <td style="text-align:right;">355,000</td>
+                                    
+                                    <td style="text-align:right;">+192.18%</td>
+                                    
+                                    <td style="text-align:right;">+490.68%</td>
+                                    
+                                    <td style="text-align:right;">3조 1,909억 원</td>
+                                    
+                                    <td style="text-align:left;">국내 통합 보안 플랫폼·관제 대표주</td>
+                                    
+                                </tr>
+                                
+                                <tr>
+                                    
+                                    <td style="text-align:left;"><b>지니언스</b> (263860.KQ)</td>
+                                    
+                                    <td style="text-align:right;">65,800</td>
+                                    
+                                    <td style="text-align:right;">+85.88%</td>
+                                    
+                                    <td style="text-align:right;">+260.77%</td>
+                                    
+                                    <td style="text-align:right;">5,711억 원</td>
+                                    
+                                    <td style="text-align:left;">NAC·EDR·제로트러스트 핵심 플레이어</td>
+                                    
+                                </tr>
+                                
+                                <tr>
+                                    
+                                    <td style="text-align:left;"><b>샌즈랩</b> (411080.KQ)</td>
+                                    
+                                    <td style="text-align:right;">7,960</td>
+                                    
+                                    <td style="text-align:right;">+46.59%</td>
+                                    
+                                    <td style="text-align:right;">+15.36%</td>
+                                    
+                                    <td style="text-align:right;">1,215억 원</td>
+                                    
+                                    <td style="text-align:left;">AI 위협 인텔리전스·사이버 위협 분석</td>
+                                    
+                                </tr>
+                                
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="tbl-note">미국 종목은 2026-12-21, 국내 종목은 2026-12-23 Yahoo Finance 실측 시계열 기준입니다.</div>
+                    
+                </div>
+
+                
+                
+                
+                <div class="card">
+                    
+                    <h2 class="blk-heading">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="2.5 12 7 12 10 5 14 19 17 12 21.5 12"/></svg>
+                        구조적 포인트: 플랫폼화 승자독식 vs 국내 단기 과열
+                    </h2>
+                    
+                    
+                    <ul class="bullets">
+                        
+                        <li><span class="tag">미국 대형주</span>CISO의 <b>벤더 통합(Platformization)</b> 수요 덕분에 네트워크·클라우드·엔드포인트·ID를 묶는 대형 플랫폼이 교체 비용을 무기로 계약 규모(RPO)와 AI 모듈 추가 매출을 동시에 흡수합니다.</li>
+                        
+                        <li><span class="tag">국내 온도 차</span>국내 보안주는 글로벌 빅벤더 대비 체급이 작아 해외 확장력에 제약이 있습니다. 최근 급등은 실적 도약보다 <b>연쇄 해킹 사고와 2027년 공시 의무화 기대가 빠르게 선반영</b>된 성격이 강합니다.</li>
+                        
+                        <li><span class="tag">금리 할인율</span>미 10년물 국채금리가 <b>5.0%대</b>에 머무는 환경에서는 고밸류 보안 SW가 실적 실망이나 가이던스 둔화에 민감하게 반응할 수 있습니다.</li>
+                        
+                    </ul>
+                </div>
+
+                
+                
+                
+                <div class="callout"><b>핵심 시사점:</b> 11~12월 수직 급등으로 미국·국내 모두 기대치가 높아진 구간입니다. ‘사고 헤드라인’에 따른 추격 매수보다 <b>2027년 실제 수주·ARR 성장률이 주가를 따라잡는지</b> 검증이 선행되어야 합니다.</div>
+
+                
+                
+            </section>
+            
+            <section class="chapter" id="ch-3" data-ch="3">
+                <header class="ch-header">
+                    <div class="ch-kicker">
+                        <span class="ch-pill">CHAPTER 03 / 05</span>
+                        <span>TECH DEEP DIVE</span>
+                    </div>
+                    <h1 class="ch-title">3장 · 기술 대전환: 에이전트 AI 위협 · Agentic SecOps · 제로트러스트</h1>
+                    <div class="ch-sub">위협의 기계화 이후 방어 계층이 경계 방화벽에서 신원·런타임으로 이동하는 원리</div>
+                </header>
+
+                
+                
+                    
+                    <figure class="img-card" style="margin-left:0;margin-right:0;">
+                        <img src="charts/2026_12_23_cybersecurity/tech_architecture.png" alt="에이전트 AI 신규 공격 벡터(좌) → 경계 보안 전환 축(중앙) → 차세대 방어 기둥(우) 및 수익 모델 변화">
+                        <figcaption class="img-cap">에이전트 AI 신규 공격 벡터(좌) → 경계 보안 전환 축(중앙) → 차세대 방어 기둥(우) 및 수익 모델 변화</figcaption>
+                    </figure>
+                    
+
+                
+                
+                
+                <div class="card">
+                    
+                    <h2 class="blk-heading">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="2.5 12 7 12 10 5 14 19 17 12 21.5 12"/></svg>
+                        신규 공격 벡터 3가지와 방어 측 해법
+                    </h2>
+                    
+                    
+                    <ul class="bullets">
+                        
+                        <li><span class="tag">AOF 자율 침투</span>미 CISA가 경고한 오픈소스·무기화 자율 침투 도구(<b>ARTEX</b>·<b>PentAGI</b>·<b>Cairn</b>·<b>HexStrike</b>·<b>CyberStrikeAI</b> 등)는 방어 반응을 실시간 관찰해 우회 경로를 재설계하므로 기존 시그니처 탐지가 무력화됩니다.</li>
+                        
+                        <li><span class="tag">인젝션 · MCP</span>내부 LLM·에이전트가 외부 문서·웹·이메일·미검증 오픈소스 MCP 서버를 읽을 때 숨겨진 악성 지시문이 실행돼 <b>비인가 도구 호출과 내부 파일 유출</b>로 이어집니다.</li>
+                        
+                        <li><span class="tag">NHI · Shadow AI</span>에이전트마다 부여되는 API 키·서비스 계정·실행 권한(비인간 신원)의 생성·만료·이탈을 기존 사람 중심 IAM이 추적하지 못하며 공격 표면이 급증합니다.</li>
+                        
+                        <li><span class="tag">Agentic SecOps</span>차세대 SOC·MDR 플랫폼은 정형화된 1차 경보 분류·조사의 <b>최대 약 60%</b>를 방어용 AI가 자율 처리하고, 런타임 가드레일과 <b>AIRPM</b>(AI Runtime Posture Management)으로 통제 지점을 데이터·실행 계층으로 내리고 있습니다.</li>
+                        
+                    </ul>
+                </div>
+
+                
+                
+                
+                <div class="card">
+                    
+                    <h2 class="blk-heading">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="10" x2="9" y2="20"/></svg>
+                        아키텍처 비교 및 비즈니스 모델 매핑
+                    </h2>
+                    
+                    
+                    <div class="tbl-title">기존 경계 기반 보안 vs 제로트러스트 아키텍처 (ZTA)</div>
+                    <div class="tbl-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    
+                                    <th style="text-align:left;">비교 항목</th>
+                                    
+                                    <th style="text-align:left;">기존 경계 기반 보안</th>
+                                    
+                                    <th style="text-align:left;">제로트러스트 아키텍처 (ZTA)</th>
+                                    
+                                </tr>
+                            </thead>
+                            <tbody>
+                                
+                                <tr>
+                                    
+                                    <td style="text-align:left;"><b>신뢰 가정</b></td>
+                                    
+                                    <td style="text-align:left;">내부망 진입 시 기본 신뢰</td>
+                                    
+                                    <td style="text-align:left;">위치 무관 불신 (항상 검증)</td>
+                                    
+                                </tr>
+                                
+                                <tr>
+                                    
+                                    <td style="text-align:left;"><b>접근 제어</b></td>
+                                    
+                                    <td style="text-align:left;">IP·방화벽·VPN 중심 네트워크 접근</td>
+                                    
+                                    <td style="text-align:left;">신원·기기 상태·권한·맥락 기반 앱 단위 접근</td>
+                                    
+                                </tr>
+                                
+                                <tr>
+                                    
+                                    <td style="text-align:left;"><b>핵심 기술</b></td>
+                                    
+                                    <td style="text-align:left;">경계 방화벽, IPS, IPsec/SSL VPN</td>
+                                    
+                                    <td style="text-align:left;"><b>ZTNA</b>, <b>SDP</b>, MFA/패스키, 마이크로 세그멘테이션</td>
+                                    
+                                </tr>
+                                
+                                <tr>
+                                    
+                                    <td style="text-align:left;"><b>측면 이동 통제</b></td>
+                                    
+                                    <td style="text-align:left;">내부 침투 시 타 서버 접근 용이</td>
+                                    
+                                    <td style="text-align:left;">세분화된 정책으로 내부 확산(Lateral Movement) 차단</td>
+                                    
+                                </tr>
+                                
+                                <tr>
+                                    
+                                    <td style="text-align:left;"><b>모니터링</b></td>
+                                    
+                                    <td style="text-align:left;">정적 로그 사후 점검</td>
+                                    
+                                    <td style="text-align:left;">실시간 상태·행위 지속 검증</td>
+                                    
+                                </tr>
+                                
+                                <tr>
+                                    
+                                    <td style="text-align:left;"><b>AI·클라우드</b></td>
+                                    
+                                    <td style="text-align:left;">SaaS·원격·에이전트 환경 사각지대</td>
+                                    
+                                    <td style="text-align:left;">멀티클라우드·SaaS·NHI 통제에 적합</td>
+                                    
+                                </tr>
+                                
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    
+                    <div class="tbl-title">기술·규제 변화 → 기업 수익 모델 → 수혜 영역 매핑</div>
+                    <div class="tbl-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    
+                                    <th style="text-align:left;">기술·규제 변화</th>
+                                    
+                                    <th style="text-align:left;">수익 모델 변화</th>
+                                    
+                                    <th style="text-align:left;">글로벌 / 국내 주요 수혜 영역</th>
+                                    
+                                </tr>
+                            </thead>
+                            <tbody>
+                                
+                                <tr>
+                                    
+                                    <td style="text-align:left;"><b>에이전트 AI 위협·NHI 폭증</b></td>
+                                    
+                                    <td style="text-align:left;">좌석당 과금 → 워크로드·API·에이전트 모듈 업셀</td>
+                                    
+                                    <td style="text-align:left;">AI SecOps, CNAPP, ID/NHI 보호 (PANW·CRWD·ZS·샌즈랩)</td>
+                                    
+                                </tr>
+                                
+                                <tr>
+                                    
+                                    <td style="text-align:left;"><b>망분리 완화·N2SF·ZTA</b></td>
+                                    
+                                    <td style="text-align:left;">일회성 장비 판매 → ZTNA/SDP 구독형 전환</td>
+                                    
+                                    <td style="text-align:left;">ZTNA, NAC, EDR, 세그멘테이션 (ZS·FTNT·지니언스·안랩)</td>
+                                    
+                                </tr>
+                                
+                                <tr>
+                                    
+                                    <td style="text-align:left;"><b>PQC 전환 (2030/2035)</b></td>
+                                    
+                                    <td style="text-align:left;">다년 PKI·TLS·네트워크 인프라 전면 교체</td>
+                                    
+                                    <td style="text-align:left;">엣지·네트워크·HSM·인증 (NET·FTNT·PANW·국내 암호/인증)</td>
+                                    
+                                </tr>
+                                
+                                <tr>
+                                    
+                                    <td style="text-align:left;"><b>2027 상장사 공시 확대</b></td>
+                                    
+                                    <td style="text-align:left;">규제 준수 목적 필수 보안·관제 예산 확대</td>
+                                    
+                                    <td style="text-align:left;">통합 플랫폼·보안관제(MSS)·취약점 진단 (안랩 등)</td>
+                                    
+                                </tr>
+                                
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    
+                </div>
+
+                
+                
+            </section>
+            
+            <section class="chapter" id="ch-4" data-ch="4">
+                <header class="ch-header">
+                    <div class="ch-kicker">
+                        <span class="ch-pill">CHAPTER 04 / 05</span>
+                        <span>PQC &amp; REGULATION</span>
+                    </div>
+                    <h1 class="ch-title">4장 · 규제·암호 타임라인: 양자내성암호(PQC)와 한국 망분리·N2SF</h1>
+                    <div class="ch-sub">확정된 2030/2031/2035년 글로벌 암호 교체 시한과 국내 보안 거버넌스 대전환</div>
+                </header>
+
+                
+                
+                    
+                    <figure class="img-card" style="margin-left:0;margin-right:0;">
+                        <img src="charts/2026_12_23_cybersecurity/pqc_reg_timeline.png" alt="글로벌 PQC 의무 전환 시한(Track A)과 한국 망분리 완화·N2SF·공시 로드맵(Track B)">
+                        <figcaption class="img-cap">글로벌 PQC 의무 전환 시한(Track A)과 한국 망분리 완화·N2SF·공시 로드맵(Track B)</figcaption>
+                    </figure>
+                    
+
+                
+                
+                
+                <div class="card">
+                    
+                    <h2 class="blk-heading">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="10" x2="9" y2="20"/></svg>
+                        NIST 확정 PQC 표준 3종 &amp; 한국 보안 규제 변천
+                    </h2>
+                    
+                    
+                    <div class="tbl-title">NIST 확정 양자내성암호(PQC) 표준</div>
+                    <div class="tbl-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    
+                                    <th style="text-align:left;">표준</th>
+                                    
+                                    <th style="text-align:left;">알고리즘</th>
+                                    
+                                    <th style="text-align:left;">기반 수학</th>
+                                    
+                                    <th style="text-align:left;">주요 용도</th>
+                                    
+                                    <th style="text-align:left;">기본 권장 파라미터</th>
+                                    
+                                </tr>
+                            </thead>
+                            <tbody>
+                                
+                                <tr>
+                                    
+                                    <td style="text-align:left;"><b>FIPS 203</b></td>
+                                    
+                                    <td style="text-align:left;"><b>ML-KEM</b></td>
+                                    
+                                    <td style="text-align:left;">모듈 격자 (Lattice)</td>
+                                    
+                                    <td style="text-align:left;">일반 암호화·키 설정 (TLS 등)</td>
+                                    
+                                    <td style="text-align:left;">ML-KEM-768</td>
+                                    
+                                </tr>
+                                
+                                <tr>
+                                    
+                                    <td style="text-align:left;"><b>FIPS 204</b></td>
+                                    
+                                    <td style="text-align:left;"><b>ML-DSA</b></td>
+                                    
+                                    <td style="text-align:left;">모듈 격자 (Lattice)</td>
+                                    
+                                    <td style="text-align:left;">범용 전자서명·SW 업데이트·인증</td>
+                                    
+                                    <td style="text-align:left;">ML-DSA-65</td>
+                                    
+                                </tr>
+                                
+                                <tr>
+                                    
+                                    <td style="text-align:left;"><b>FIPS 205</b></td>
+                                    
+                                    <td style="text-align:left;"><b>SLH-DSA</b></td>
+                                    
+                                    <td style="text-align:left;">무상태 해시 (Hash)</td>
+                                    
+                                    <td style="text-align:left;">보수적 대체 전자서명 (위험 분산용)</td>
+                                    
+                                    <td style="text-align:left;">상황별 해시 프로파일</td>
+                                    
+                                </tr>
+                                
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="tbl-note">HNDL(선수집 후해독) 위협으로 의료·금융·정부·핵심 지식재산 보호 구간은 2030년 이전 선제 전환이 권고됩니다.</div>
+                    
+                    <div class="tbl-title">한국 보안 규제 대전환 요약</div>
+                    <div class="tbl-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    
+                                    <th style="text-align:left;">시기 / 제도</th>
+                                    
+                                    <th style="text-align:left;">핵심 변화</th>
+                                    
+                                    <th style="text-align:left;">보안 아키텍처 시사점</th>
+                                    
+                                </tr>
+                            </thead>
+                            <tbody>
+                                
+                                <tr>
+                                    
+                                    <td style="text-align:left;"><b>2013년~</b> 물리적 망분리</td>
+                                    
+                                    <td style="text-align:left;">금융·공공 내부망과 인터넷 원천 차단</td>
+                                    
+                                    <td style="text-align:left;">생성형 AI·SaaS·R&D 활용 제약 심화</td>
+                                    
+                                </tr>
+                                
+                                <tr>
+                                    
+                                    <td style="text-align:left;"><b>2024–2026</b> 금융권 망분리 개선</td>
+                                    
+                                    <td style="text-align:left;">샌드박스·가명정보 특례 기반 SaaS·AI·개발 완화</td>
+                                    
+                                    <td style="text-align:left;">외부 접점 급증 → 신원·권한 중심 검증 필수</td>
+                                    
+                                </tr>
+                                
+                                <tr>
+                                    
+                                    <td style="text-align:left;"><b>공공 N2SF</b> (국가망보안체계)</td>
+                                    
+                                    <td style="text-align:left;">획일적 폐쇄망 탈피, 데이터 중요도 등급별 다층 방어</td>
+                                    
+                                    <td style="text-align:left;">제로트러스트 원칙과 기술적 공통분모 공유</td>
+                                    
+                                </tr>
+                                
+                                <tr>
+                                    
+                                    <td style="text-align:left;"><b>2026 하반기</b> 全금융권 혁신방안</td>
+                                    
+                                    <td style="text-align:left;">연쇄 사고 대응 · 외부 접점 전수점검·사후 책임 강화</td>
+                                    
+                                    <td style="text-align:left;">완화는 유지하되 인증·접근통제·관제 연계 대폭 강화</td>
+                                    
+                                </tr>
+                                
+                                <tr>
+                                    
+                                    <td style="text-align:left;"><b>2027년~</b> 의무 제도 확대</td>
+                                    
+                                    <td style="text-align:left;">상장기업 전체 공시 의무 · 국정원 평가·취약점 점검 강화</td>
+                                    
+                                    <td style="text-align:left;">자율 거버넌스가 법적·시장적 필수 기준으로 전환</td>
+                                    
+                                </tr>
+                                
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    
+                </div>
+
+                
+                
+                
+                <div class="card">
+                    
+                    <h2 class="blk-heading">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+                        실무 PQC 마이그레이션 4단계 체크리스트
+                    </h2>
+                    
+                    <ol class="step-list">
+                        
+                        <li class="step-item">
+                            <span class="step-num">1</span>
+                            <div class="step-txt"><span class="step-lbl">암호 인벤토리(CBOM) 구축:</span>소스코드·DB·API·HSM·서드파티 모듈 내 RSA/ECC·대칭키 목록을 자동 탐지해 <b>CBOM(Cryptographic Bill of Materials)</b>으로 가시화합니다.</div>
+                        </li>
+                        
+                        <li class="step-item">
+                            <span class="step-num">2</span>
+                            <div class="step-txt"><span class="step-lbl">데이터 수명 기반 우선순위화:</span>장기 보존 기밀 데이터(HNDL 노출 구간)를 최우선 전환하고, 검증 생태계 동기화가 필요한 PKI·코드서명 체계를 병행 설계합니다.</div>
+                        </li>
+                        
+                        <li class="step-item">
+                            <span class="step-num">3</span>
+                            <div class="step-txt"><span class="step-lbl">하이브리드 암호(Hybrid Mode) 적용:</span>기존 알고리즘(<b>X25519</b>)과 PQC(<b>ML-KEM</b>)를 결합해 양쪽 위험을 상호 헤지하고 FIPS 140 검증 연속성을 확보합니다.</div>
+                        </li>
+                        
+                        <li class="step-item">
+                            <span class="step-num">4</span>
+                            <div class="step-txt"><span class="step-lbl">암호 민첩성(Crypto-Agility) 확보:</span>알고리즘·키 길이를 코드에 하드코딩하지 않고 설정 변경만으로 교체 가능한 추상화 계층을 아키텍처에 반영합니다.</div>
+                        </li>
+                        
+                    </ol>
+                </div>
+
+                
+                
+            </section>
+            
+            <section class="chapter" id="ch-5" data-ch="5">
+                <header class="ch-header">
+                    <div class="ch-kicker">
+                        <span class="ch-pill">CHAPTER 05 / 05</span>
+                        <span>SCENARIOS &amp; GLOSSARY</span>
+                    </div>
+                    <h1 class="ch-title">5장 · 양면 시나리오, 2027 체크리스트 및 용어사전</h1>
+                    <div class="ch-sub">추세 지속 vs 과열 조정 시나리오, 앞으로 추적할 지표 3건, 핵심 용어 8종</div>
+                </header>
+
+                
+                
+                <div class="bb-grid">
+                    <div class="bb-card bb-bull">
+                        <div class="bb-title">상방 시나리오 (구조적 강세 지속)</div>
+                        <ul>
+                            
+                            <li>에이전트 AI 확산으로 <b>NHI·런타임 가드레일·AI SecOps</b> 추가 과금이 예상보다 빠르게 매출로 전환</li>
+                            
+                            <li>2027년 국내 상장사 전체 <b>정보보호 공시 의무화</b> 및 금융권 점검 주기 단축이 실질 수주 급증으로 연결</li>
+                            
+                            <li>미 연방·금융·통신 중심으로 <b>FIPS 203/204/205</b> 기반 다년 PQC 인프라 교체 사이클 조기 가동</li>
+                            
+                        </ul>
+                    </div>
+                    <div class="bb-card bb-bear">
+                        <div class="bb-title">하방 시나리오 (단기 과열 해소·밸류에이션 부담)</div>
+                        <ul>
+                            
+                            <li>국내 급등주(<b>안랩</b> 1M +192.18%, <b>지니언스</b> +85.88%)와 미국 <b>FTNT</b>(+48.43%) 등 선반영 기대 대비 수주·실적 미달</li>
+                            
+                            <li>미 10년물 국채금리 <b>5.0%대 고착</b> 시 고멀티플 보안 SW 할인율 압박 확대</li>
+                            
+                            <li>글로벌 대형 플랫폼의 아시아·국내 침투 가속으로 중소 포인트 솔루션 수익성 압박</li>
+                            
+                        </ul>
+                    </div>
+                </div>
+
+                
+                
+                
+                <div class="card">
+                    
+                    <h2 class="blk-heading">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+                        2027년 핵심 모니터링 체크포인트
+                    </h2>
+                    
+                    <ol class="step-list">
+                        
+                        <li class="step-item">
+                            <span class="step-num">1</span>
+                            <div class="step-txt"><span class="step-lbl">글로벌 빅벤더 다음 분기 가이던스:</span><b>PANW·CRWD·FTNT·ZS</b>의 AI 보안·통합 계약(RPO/ARR) 증가율과 마진 유지 여부 확인.</div>
+                        </li>
+                        
+                        <li class="step-item">
+                            <span class="step-num">2</span>
+                            <div class="step-txt"><span class="step-lbl">2027년 상장사 정보보호 공시 실측치:</span>공시 확대가 단순 내부 인력 보강에 그치는지, 국내 보안 SW·관제(MSS) 실제 수주로 연결되는지 점검.</div>
+                        </li>
+                        
+                        <li class="step-item">
+                            <span class="step-num">3</span>
+                            <div class="step-txt"><span class="step-lbl">국내 급등주 거래량·지지선 안착:</span>침해사고 헤드라인 열기가 가라앉은 이후 실적 시즌까지 멀티플이 방어되는지 관찰.</div>
+                        </li>
+                        
+                    </ol>
+                </div>
+
+                
+                
+                
+                <div class="card">
+                    <h2 class="blk-heading">핵심 보안 용어 사전 (Glossary)</h2>
+                    <div class="gl-grid">
+                        
+                        <div class="gl-item">
+                            <div class="gl-term">AOF (Agentic Offensive Framework)</div>
+                            <div class="gl-def">목표를 주면 스스로 정찰·침투·권한상승을 연쇄 수행하는 자율형 공격 도구.</div>
+                        </div>
+                        
+                        <div class="gl-item">
+                            <div class="gl-term">NHI (Non-Human Identity)</div>
+                            <div class="gl-def">API 키, 서비스 계정, AI 에이전트 인증 토큰 등 사람 외 기계·소프트웨어 신원.</div>
+                        </div>
+                        
+                        <div class="gl-item">
+                            <div class="gl-term">AIRPM</div>
+                            <div class="gl-def">AI Runtime Posture Management. 실행 중인 AI 모델·에이전트의 도구 호출, 데이터 접근, 정책 위반을 실시간 통제.</div>
+                        </div>
+                        
+                        <div class="gl-item">
+                            <div class="gl-term">ZTNA / SDP</div>
+                            <div class="gl-def">네트워크 위치가 아닌 검증된 신원·기기·권한을 기준으로 개별 앱에만 접근을 허용하는 제로트러스트 접속 구조.</div>
+                        </div>
+                        
+                        <div class="gl-item">
+                            <div class="gl-term">CNAPP</div>
+                            <div class="gl-def">클라우드 네이티브 애플리케이션의 설정·취약점·런타임 위협을 하나로 통합 보호하는 플랫폼.</div>
+                        </div>
+                        
+                        <div class="gl-item">
+                            <div class="gl-term">CBOM</div>
+                            <div class="gl-def">Cryptographic Bill of Materials. 조직이 사용 중인 모든 암호 알고리즘·키·인증서·라이브러리 자산 목록.</div>
+                        </div>
+                        
+                        <div class="gl-item">
+                            <div class="gl-term">PQC (Post-Quantum Cryptography)</div>
+                            <div class="gl-def">양자컴퓨팅 공격에도 안전하도록 설계된 차세대 공개키 암호 알고리즘 체계.</div>
+                        </div>
+                        
+                        <div class="gl-item">
+                            <div class="gl-term">N2SF (국가망보안체계)</div>
+                            <div class="gl-def">데이터 중요도 등급에 따라 차등 보안 통제를 적용하는 한국형 공공 다층 보안 체계.</div>
+                        </div>
+                        
+                    </div>
+                </div>
+                
+                
+                
+                <div class="callout"><b>정리:</b> 정보보안 산업은 일회성 사고 테마를 넘어 <b>AI 자율 공격 대응·제로트러스트 전환·PQC 교체·법정 공시</b>라는 4중 구조적 수요 위에 서 있습니다. 다만 가격 측면에서는 이미 큰 폭의 기대를 반영한 만큼, 앞으로는 <b>숫자(RPO·ARR·공시 기반 수주)</b>로 확인하는 국면입니다.</div>
+
+                
+                
+            </section>
+            
+
+            <div class="pager" id="pager">
+                <button type="button" class="pg-btn" id="btn-prev">← 이전 장</button>
+                <span class="pg-status" id="pg-status">1 / 5</span>
+                <button type="button" class="pg-btn" id="btn-next">다음 장 →</button>
+            </div>
+
+            <footer class="foot">
+                참고 출처: Yahoo Finance 실측 시계열(미 2026-12-21·국내 2026-12-23), Gartner 2026 전망, NIST(FIPS 203/204/205, IR 8547), 미 EO 14412·OMB M-26-15, CISA·NSA, 금융위원회·금융보안원·KISA 및 국내외 보도 종합<br>
+                면책 안내: 본 소책자는 공개 자료와 시장 데이터를 재구성한 개인 기록·정보 제공용 분석 자료이며, 투자 권유가 아닙니다.
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        (function () {
+            const total = 5;
+            let current = 1;
+            let pageMode = true;
+
+            const body = document.body;
+            const tocBtns = Array.from(document.querySelectorAll('.toc-btn'));
+            const sections = Array.from(document.querySelectorAll('.chapter'));
+            const btnPrev = document.getElementById('btn-prev');
+            const btnNext = document.getElementById('btn-next');
+            const pgStatus = document.getElementById('pg-status');
+            const progLabel = document.getElementById('progress-label');
+            const progFill = document.getElementById('progress-fill');
+            const btnPage = document.getElementById('btn-mode-page');
+            const btnScroll = document.getElementById('btn-mode-scroll');
+
+            function updateUI() {
+                tocBtns.forEach(btn => {
+                    btn.classList.toggle('active', Number(btn.dataset.ch) === current);
+                });
+                sections.forEach(sec => {
+                    sec.classList.toggle('active', Number(sec.dataset.ch) === current);
+                });
+                btnPrev.disabled = current <= 1;
+                btnNext.disabled = current >= total;
+                pgStatus.textContent = current + ' / ' + total;
+                progLabel.textContent = current + ' / ' + total;
+                progFill.style.width = ((current / Math.max(total, 1)) * 100).toFixed(1) + '%';
+            }
+
+            function goTo(chNum, updateHash) {
+                const clamped = Math.max(1, Math.min(total, Number(chNum) || 1));
+                current = clamped;
+                updateUI();
+                if (updateHash) {
+                    history.replaceState(null, '', '#ch-' + current);
+                }
+                if (pageMode) {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else {
+                    const target = document.getElementById('ch-' + current);
+                    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+
+            function setMode(isPage) {
+                pageMode = isPage;
+                body.classList.toggle('page-mode', isPage);
+                btnPage.classList.toggle('active', isPage);
+                btnScroll.classList.toggle('active', !isPage);
+                updateUI();
+            }
+
+            tocBtns.forEach(btn => {
+                btn.addEventListener('click', () => goTo(btn.dataset.ch, true));
+            });
+            document.querySelectorAll('.js-jump-ch').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (!pageMode) setMode(true);
+                    goTo(btn.dataset.target, true);
+                });
+            });
+            btnPrev.addEventListener('click', () => goTo(current - 1, true));
+            btnNext.addEventListener('click', () => goTo(current + 1, true));
+            btnPage.addEventListener('click', () => setMode(true));
+            btnScroll.addEventListener('click', () => setMode(false));
+
+            document.addEventListener('keydown', (e) => {
+                if (!pageMode) return;
+                const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+                if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+                if (e.key === 'ArrowRight' && current < total) goTo(current + 1, true);
+                if (e.key === 'ArrowLeft' && current > 1) goTo(current - 1, true);
+            });
+
+            const archiveSel = document.getElementById('booklet-archive-select');
+            if (archiveSel) {
+                archiveSel.addEventListener('change', function () {
+                    if (this.value) window.location.href = 'report_' + this.value + '.html';
+                });
+            }
+
+            function parseHash() {
+                const m = (window.location.hash || '').match(/^#ch-(\d+)$/);
+                return m ? Number(m[1]) : 1;
+            }
+            window.addEventListener('hashchange', () => goTo(parseHash(), false));
+            goTo(parseHash(), false);
+        })();
+    </script>
+</body>
+</html>

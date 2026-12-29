@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>딥다이브 · 외국인 코스피 13거래일 연속 순매도 — 칩 규제 쇼크인가, 5% 금리 탓인가</title>
+    <style>
+        @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body {
+            margin: 0;
+            padding: 0;
+            background: #f4f5f7;
+            color: #0f172a;
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.72;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+        .wrap { max-width: 780px; margin: 0 auto; padding: 26px 18px 50px; }
+        .masthead {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            padding: 4px 2px 18px;
+            border-bottom: 2px solid #0f172a;
+            margin-bottom: 18px;
+        }
+        .kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 10.5px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #0f172a;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+        .topic-badge {
+            background: #0f172a;
+            color: #ffffff;
+            padding: 2px 7px;
+            border-radius: 5px;
+            letter-spacing: 0.2px;
+        }
+        h1 { margin: 0; font-size: clamp(22px, 3.2vw, 27px); font-weight: 800; letter-spacing: -0.6px; line-height: 1.28; word-break: keep-all; }
+        .subtitle { margin-top: 7px; font-size: 14px; color: #475569; font-weight: 500; word-break: keep-all; }
+        .meta { margin-top: 6px; font-size: 12px; color: #64748b; font-variant-numeric: tabular-nums; }
+        .head-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .nav-link {
+            font-size: 12px;
+            font-weight: 700;
+            color: #0f172a;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 6px 11px;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .nav-link:hover { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+        .archive-select {
+            appearance: none;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 6px 26px 6px 10px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            color: #0f172a;
+            cursor: pointer;
+            background-image: linear-gradient(45deg, transparent 50%, #475569 50%), linear-gradient(135deg, #475569 50%, transparent 50%);
+            background-position: calc(100% - 13px) 50%, calc(100% - 8px) 50%;
+            background-size: 4.5px 4.5px, 4.5px 4.5px;
+            background-repeat: no-repeat;
+        }
+        .card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 20px 24px;
+            margin-bottom: 16px;
+            box-shadow: 0 8px 24px -14px rgba(15, 23, 42, 0.08);
+        }
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 14px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 12px;
+        }
+        .card-title svg { width: 16px; height: 16px; color: #0f172a; flex-shrink: 0; }
+        .bullets { list-style: none; margin: 0; padding: 0; font-size: 14.3px; color: #334155; }
+        .bullets li { position: relative; padding-left: 16px; margin-bottom: 9px; word-break: keep-all; }
+        .bullets li:last-child { margin-bottom: 0; }
+        .bullets li::before {
+            content: '';
+            position: absolute;
+            left: 2px;
+            top: 11px;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: #0f172a;
+        }
+        .tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 800;
+            color: #0f172a;
+            background: #f1f5f9;
+            padding: 1px 6px;
+            border-radius: 5px;
+            margin-right: 6px;
+        }
+        .img-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 18px;
+            box-shadow: 0 8px 24px -14px rgba(15, 23, 42, 0.08);
+        }
+        .img-card img { display: block; width: 100%; height: auto; }
+        .sec-kicker {
+            font-size: 10.5px;
+            font-weight: 800;
+            letter-spacing: 0.9px;
+            color: #2563eb;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+        .sec-heading { margin: 0 0 10px; font-size: 17px; font-weight: 800; letter-spacing: -0.35px; color: #0f172a; line-height: 1.35; }
+        .sec-body { margin: 0; font-size: 14.5px; color: #334155; word-break: keep-all; }
+        .callout {
+            margin-top: 14px;
+            padding: 12px 15px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 3.5px solid #0f172a;
+            border-radius: 10px;
+            font-size: 13.6px;
+            font-weight: 600;
+            color: #0f172a;
+            word-break: keep-all;
+        }
+        .bb-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+        .bb-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-top: 3.5px solid #0f172a;
+            border-radius: 14px;
+            padding: 16px 18px;
+        }
+        .bb-bull { border-top-color: #dc2626; background: #fffafa; }
+        .bb-bear { border-top-color: #2563eb; background: #f8fbff; }
+        .bb-title { font-size: 13.5px; font-weight: 800; margin-bottom: 9px; }
+        .bb-bull .bb-title { color: #b91c1c; }
+        .bb-bear .bb-title { color: #1d4ed8; }
+        .bb-card ul { margin: 0; padding-left: 17px; font-size: 13.5px; color: #334155; line-height: 1.6; }
+        .bb-card li { margin-bottom: 6px; word-break: keep-all; }
+        .bb-card li:last-child { margin-bottom: 0; }
+        .wrap b { color: #0f172a; font-weight: 800; border-bottom: 2px solid #cbd5e1; padding: 0 1px; }
+        .foot { font-size: 11.5px; color: #94a3b8; padding: 10px 2px 0; border-top: 1px solid #e2e8f0; line-height: 1.65; }
+        @media (max-width: 640px) {
+            .wrap { padding: 18px 14px 36px; }
+            .card { padding: 18px; }
+            .bb-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+<!-- WER_SITE_NAV_START -->
+<style>
+  .wer-site-nav {
+    max-width: 780px;
+    margin: 0 auto 14px;
+    padding: 2px 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  .wer-site-nav::-webkit-scrollbar { display: none; }
+  .wer-nav-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 5.5px 11.5px;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.25;
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+  }
+  .wer-nav-pill:hover { background: #e2e8f0; color: #0f172a; border-color: #94a3b8; }
+  .wer-nav-pill.is-active { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+  @media print { .wer-site-nav { display: none !important; } }
+</style>
+<nav class="wer-site-nav" aria-label="리포트 메뉴">
+    <a class="wer-nav-pill" href="../reports/index.html">전체 허브</a>
+    <a class="wer-nav-pill" href="../index.html">주간 리포트</a>
+    <a class="wer-nav-pill" href="../daily/index.html">일간 브리프</a>
+    <a class="wer-nav-pill is-active" href="../deepdive/index.html" aria-current="page">딥다이브</a>
+    <a class="wer-nav-pill" href="../booklet/index.html">소책자</a>
+    <a class="wer-nav-pill" href="../risk/index.html">리스크 워치</a>
+</nav>
+<!-- WER_SITE_NAV_END -->
+
+        <header class="masthead">
+            <div style="flex:1;min-width:260px;">
+                <div class="kicker"><span>Deep Dive</span><span class="topic-badge">국내증시</span></div>
+                <h1>외국인 코스피 13거래일 연속 순매도 — 칩 규제 쇼크인가, 5% 금리 탓인가</h1>
+                <div class="subtitle">역대 최대 수출(+83.5%)에도 빠져나가는 외국인 자금, 기관·개인이 떠받친 5,100선의 지속 조건</div>
+                <div class="meta">2026-12-23 기준 · 2026-12-23 18:02 KST</div>
+            </div>
+            <div class="head-actions">
+                
+                <select id="deepdive-archive-select" class="archive-select" aria-label="지난 딥다이브 이동">
+                    
+                    <option value="2026_12_23_kospi_foreign_outflow" selected>2026-12-23 · 국내증시</option>
+                    
+                </select>
+                
+                <a class="nav-link" href="../daily/index.html">일간 브리프</a>
+                <a class="nav-link" href="../index.html">주간 리포트</a>
+            </div>
+        </header>
+
+        <section class="card">
+            <div class="card-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="2.5 12 7 12 10 5 14 19 17 12 21.5 12"/></svg>
+                핵심 3줄 요약
+            </div>
+            <ul class="bullets">
+                
+                <li><span class="tag">수급 괴리</span>12월 1~20일 한국 수출이 전년비 <b>+83.5%</b>로 역대 최대치를 찍었는데도, 코스피 외국인은 12/22 하루 <b>-1조 1,359억 원</b>을 포함해 <b>13거래일 연속 순매도</b>를 이어가고 있습니다.</li>
+                
+                <li><span class="tag">복합 원인</span>단일 악재가 아니라 <b>① 미 의회 대중 반도체 수출통제 강화·엔비디아 AA- 하향</b>이라는 정책·섹터 충격과 <b>② 미 10년물 국채금리 5.02%·BOJ 1.50%·DXY 106.28</b>이라는 글로벌 자금 조달 비용 상승이 겹쳤습니다.</li>
+                
+                <li><span class="tag">핵심 분기점</span>기관(12/21 +1.3조 원)·개인(12/22 +1.0조 원)이 하단을 방어하고 있으나 추세 반전을 위해선 <b>12/23 미 근원 PCE 안정(10년물 5% 하회)</b>과 <b>동맹국 반도체 예외 조항 확인</b>이 필요합니다.</li>
+                
+            </ul>
+        </section>
+
+        
+        <div class="img-card">
+            <img src="charts/2026_12_23_kospi_foreign_outflow/deepdive_card.png" alt="외국인 코스피 13거래일 연속 순매도 — 칩 규제 쇼크인가, 5% 금리 탓인가 핵심 요약 카드">
+        </div>
+        
+
+        
+        <article class="card">
+            <div class="sec-kicker">01 FACT</div>
+            <h2 class="sec-heading">실적·수출은 역대급인데, 외국인만 13일째 팔고 있다</h2>
+            <p class="sec-body">숫자만 보면 국내 증시는 모순된 장면의 연속입니다. 12월 1~20일 수출이 전년 대비 <b>+83.5%</b> 급증하며 12/21 코스피가 하루 만에 +2.72%(5,290.34) 급등했지만, 그날도 외국인은 4,210억 원을 순매도했습니다. 바로 다음 날인 12/22에는 외국인 매도 폭이 <b>1조 1,359억 원</b>으로 불어나며 삼성전자(-3.61%)와 SK하이닉스(-5.21%)가 급락했고, 코스피는 상승분을 고스란히 반납했습니다(15m 기준 5,167.21, -2.33%). 12/15 SK하이닉스의 20조 원 규모 자사주 매입 조기 종료 이후 수급 완충재가 약해진 틈을 외국인 매도가 집중 공략하는 모양새입니다.</p>
+            <div class="callout">수출 펀더멘털 개선에도 외국인이 돌아서지 않는 이유는 '실적 부진'이 아니라 '정책 리스크 + 글로벌 달러 비용'입니다.</div>
+        </article>
+        
+        <article class="card">
+            <div class="sec-kicker">02 MECHANISM</div>
+            <h2 class="sec-heading">원인 분해: 반도체 정책 쇼크(60%) + 5%대 금리·강달러(40%)</h2>
+            <p class="sec-body">외국인 이탈은 두 갈래 압력이 동시에 작동한 결과입니다. 첫째는 <b>반도체 규제·거버넌스 리스크</b>입니다. 12/22 미 의회가 동맹국 동참 조항을 담은 대중 반도체 수출통제 강화 법안을 처리하고, S&P가 엔비디아 신용등급을 AA에서 AA-(전망 부정적)로 낮추면서 필라델피아 반도체지수(-4.57%)가 급락했습니다. 코스피 시가총액 비중이 큰 국내 메모리 양강은 글로벌 패시브 자금에서 '반도체 리스크 바스켓'으로 묶여 즉각 매도 대상이 됩니다. 둘째는 <b>글로벌 금리·환율 압력</b>입니다. 미 10년물 국채금리가 <b>5.01~5.02%</b>에 걸려 있고, 12/18 BOJ 인상(1.50%)과 ECB 인상(2.75%)에도 달러 지수가 106.28 고점권을 지키면서 신흥국 주식 전반의 달러 환산 매력도가 떨어져 있습니다.</p>
+            
+        </article>
+        
+        <article class="card">
+            <div class="sec-kicker">03 FLOW &amp; BUFFER</div>
+            <h2 class="sec-heading">그래도 5,100선이 버티는 이유 — 기관·개인 수급의 한계와 역할</h2>
+            <p class="sec-body">외국인이 13거래일째 매도 폭탄을 던졌는데도 지수가 5,000선 위를 지키는 배경에는 <b>국내 수급의 강력한 흡수력</b>이 있습니다. 12/21에는 기관이 1조 2,962억 원을 순매수해 지수를 끌어올렸고, 12/22에는 개인이 1조 45억 원을 받아내며 낙폭을 방어했습니다. 여기에 로봇·CES 2027 기대감에 따른 현대차 급등(+15%대)처럼 비반도체 주도주가 순환매를 만들어 준 점도 완충 역할을 했습니다. 다만 연말 배당·북클로징 구간을 지나며 국내 기관의 추가 매수 여력이 제한될 수 있어, 지수가 5,300선을 안착하려면 결국 외국인 수급의 방향 전환이 필수입니다.</p>
+            
+        </article>
+        
+
+        
+        <div class="bb-grid">
+            <div class="bb-card bb-bull">
+                <div class="bb-title">외국인 매도 진정 (반등 시나리오)</div>
+                <ul>
+                    
+                    <li>12/23 미 11월 근원 PCE가 예상치에 부합해 10년물 금리가 5.0% 아래로 복귀</li>
+                    
+                    <li>미 행정부 시행령에서 한국 메모리·장비 기업의 기존 중국 공장 예외 조항 유지</li>
+                    
+                    <li>연말 네고 물량 유입으로 원/달러 환율이 1,330원 아래로 안정화</li>
+                    
+                </ul>
+            </div>
+            <div class="bb-card bb-bear">
+                <div class="bb-title">이탈 장기화 (조정 시나리오)</div>
+                <ul>
+                    
+                    <li>브렌트유 93.90달러 급등 여파가 물가 기대를 자극해 미 10년물 5.1%대 돌파</li>
+                    
+                    <li>동맹국 대중 반도체 규제 범위가 범용 메모리·장비 유지보수까지 확대</li>
+                    
+                    <li>연말 북클로징 이후 국내 기관 수급 공백 구간에서 반도체 추가 디레이팅</li>
+                    
+                </ul>
+            </div>
+        </div>
+        
+
+        
+        <section class="card">
+            <div class="card-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+                앞으로 확인할 체크포인트
+            </div>
+            <ul class="bullets">
+                
+                <li><span class="tag">12/23 근원 PCE·Q3 GDP</span>미국 현지 08:30 EST 발표. 물가 안도 시 5%대 금리 압력이 완화되며 외국인 패시브 매도 강도가 즉시 줄어들 수 있습니다.</li>
+                
+                <li><span class="tag">원/달러 1,340원선</span>12/22 서울 주간 종가 1,339.3원(UTC 15m 1,336.97원)에서 1,345~1,350원대로 재돌파하면 환차손 경계로 외국인 이탈이 가속될 위험이 큽니다.</li>
+                
+                <li><span class="tag">대중 규제 세부 시행령</span>법안 통과 이후 미 상무부 시행령에서 한국 반도체 기업의 예외·유예 조항이 어떻게 명문화되는지가 삼성전자·SK하이닉스 밸류에이션의 핵심 변수입니다.</li>
+                
+            </ul>
+        </section>
+        
+
+        <footer class="foot">
+            참고 출처: 한국거래소·일간 마감 스냅샷(12/15~12/22), 관세청 12월 1~20일 수출 잠정치, 미 의회·S&amp;P·BOJ 공개 자료 및 주요 국내외 시황 종합<br>
+            면책 안내: 본 리포트는 공개 자료와 시장 데이터를 재구성한 개인 기록·정보 제공용 분석 노트이며, 투자 권유가 아닙니다.
+        </footer>
+    </div>
+    <script>
+        (function () {
+            const sel = document.getElementById('deepdive-archive-select');
+            if (sel) {
+                sel.addEventListener('change', function () {
+                    if (!this.value) return;
+                    window.location.href = 'report_' + this.value + '.html';
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

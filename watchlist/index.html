@@ -1305,6 +1305,42 @@
 </head>
 <body>
     <div class="wrap">
+        <style>
+            .wer-site-nav {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                overflow-x: auto;
+                scrollbar-width: none;
+                margin: 0 0 12px;
+                padding: 2px 0;
+            }
+            .wer-site-nav::-webkit-scrollbar { display: none; }
+            .wer-nav-pill {
+                display: inline-flex;
+                align-items: center;
+                padding: 5px 10.5px;
+                border-radius: 999px;
+                border: 1px solid #cbd5e1;
+                background: #ffffff;
+                color: #334155;
+                font-size: 11.6px;
+                font-weight: 700;
+                line-height: 1.25;
+                text-decoration: none;
+                white-space: nowrap;
+                flex-shrink: 0;
+            }
+            .wer-nav-pill:hover { background: #e2e8f0; color: #0f172a; border-color: #94a3b8; }
+        </style>
+        <nav class="wer-site-nav" aria-label="공개 리포트 바로가기">
+            <a class="wer-nav-pill" href="../reports/index.html" rel="noreferrer">리포트 허브</a>
+            <a class="wer-nav-pill" href="../index.html" rel="noreferrer">주간</a>
+            <a class="wer-nav-pill" href="../daily/index.html" rel="noreferrer">일간</a>
+            <a class="wer-nav-pill" href="../deepdive/index.html" rel="noreferrer">딥다이브</a>
+            <a class="wer-nav-pill" href="../booklet/index.html" rel="noreferrer">소책자</a>
+            <a class="wer-nav-pill" href="../risk/index.html" rel="noreferrer">리스크</a>
+        </nav>
         <header class="masthead">
             <div>
                 <div class="kicker">

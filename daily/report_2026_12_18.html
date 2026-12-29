@@ -242,6 +242,50 @@
 </head>
 <body>
     <div class="wrap">
+<!-- WER_SITE_NAV_START -->
+<style>
+  .wer-site-nav {
+    max-width: 780px;
+    margin: 0 auto 14px;
+    padding: 2px 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  .wer-site-nav::-webkit-scrollbar { display: none; }
+  .wer-nav-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 5.5px 11.5px;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.25;
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+  }
+  .wer-nav-pill:hover { background: #e2e8f0; color: #0f172a; border-color: #94a3b8; }
+  .wer-nav-pill.is-active { background: #0f172a; color: #ffffff; border-color: #0f172a; }
+  @media print { .wer-site-nav { display: none !important; } }
+</style>
+<nav class="wer-site-nav" aria-label="리포트 메뉴">
+    <a class="wer-nav-pill" href="../reports/index.html">전체 허브</a>
+    <a class="wer-nav-pill" href="../index.html">주간 리포트</a>
+    <a class="wer-nav-pill is-active" href="../daily/index.html" aria-current="page">일간 브리프</a>
+    <a class="wer-nav-pill" href="../deepdive/index.html">딥다이브</a>
+    <a class="wer-nav-pill" href="../booklet/index.html">소책자</a>
+    <a class="wer-nav-pill" href="../risk/index.html">리스크 워치</a>
+</nav>
+<!-- WER_SITE_NAV_END -->
+
         <header class="masthead">
             <div>
                 <div class="kicker">Daily Market Brief</div>
