@@ -178,6 +178,194 @@
             min-height: 30px;
         }
 
+        /* Inline Instant Search Combobox */
+        .search-wrap {
+            position: relative;
+            margin-bottom: 11px;
+        }
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-card);
+            border: 1.5px solid var(--border-strong);
+            border-radius: var(--radius-md);
+            padding: 0 10px 0 12px;
+            min-height: 44px;
+            box-shadow: var(--shadow-soft);
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        .search-box:focus-within {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+        .search-box svg {
+            width: 16px;
+            height: 16px;
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+        .search-input {
+            flex: 1;
+            min-width: 0;
+            border: none;
+            background: transparent;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-primary);
+            outline: none;
+            padding: 10px 0;
+        }
+        .search-input::placeholder { color: var(--text-faint); font-weight: 400; }
+        .search-input::-webkit-search-cancel-button { display: none; }
+        .search-clear {
+            appearance: none;
+            border: none;
+            background: #e2e8f0;
+            color: var(--text-secondary);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            font-size: 14px;
+            line-height: 1;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .search-clear[hidden] { display: none; }
+        .search-clear:hover { background: #cbd5e1; color: var(--text-primary); }
+        .search-results {
+            position: absolute;
+            top: calc(100% + 5px);
+            left: 0;
+            right: 0;
+            background: var(--bg-card);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-md);
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
+            max-height: 360px;
+            overflow-y: auto;
+            z-index: 60;
+            padding: 4px;
+            list-style: none;
+            margin: 0;
+        }
+        .search-results[hidden] { display: none; }
+        .search-opt {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 9px 10px;
+            min-height: 46px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .search-opt:hover,
+        .search-opt.is-active {
+            background: #f1f5f9;
+        }
+        .search-opt-meta {
+            min-width: 0;
+            flex: 1;
+        }
+        .search-opt-top {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .search-opt-name {
+            font-size: 13.5px;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+        .search-opt-sym {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 10.8px;
+            color: var(--text-muted);
+        }
+        .search-opt-empty {
+            padding: 16px 12px;
+            text-align: center;
+            font-size: 12.5px;
+            color: var(--text-muted);
+        }
+        .sync-badge-pill {
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 999px;
+            white-space: nowrap;
+            border: 1px solid var(--border-color);
+            background: var(--bg-subtle);
+            color: var(--text-muted);
+        }
+        .sync-badge-pill.is-connected {
+            color: var(--success);
+            background: var(--success-bg);
+            border-color: var(--success-border);
+        }
+        .sync-badge-pill.is-syncing {
+            color: var(--accent-blue);
+            background: #eff6ff;
+            border-color: #93c5fd;
+        }
+        .sync-badge-pill.is-error {
+            color: var(--danger);
+            background: var(--danger-bg);
+            border-color: var(--danger-border);
+        }
+        .cloud-box {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 12px 13px;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+        .cloud-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .cloud-title {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+        .cloud-warn {
+            font-size: 11px;
+            color: #b45309;
+            background: #fef3c7;
+            border: 1px solid #fde68a;
+            border-radius: 7px;
+            padding: 6px 8px;
+            line-height: 1.4;
+            word-break: keep-all;
+        }
+        .cloud-status-txt {
+            font-size: 11.5px;
+            color: var(--text-secondary);
+            line-height: 1.45;
+            word-break: break-all;
+        }
+        .modal-tabs {
+            display: inline-flex;
+            background: #e2e8f0;
+            border-radius: var(--radius-sm);
+            padding: 2px;
+            gap: 2px;
+            align-self: flex-start;
+        }
+        .modal-tab-panel[hidden] { display: none; }
+
         /* Status / Refresh strip */
         .status-bar {
             display: flex;
@@ -979,6 +1167,7 @@
             gap: 7px;
             flex-wrap: wrap;
         }
+        .sync-row[hidden] { display: none; }
         .sync-row .btn { flex: 1; }
         .divider {
             height: 1px;
@@ -1038,12 +1227,34 @@
             </div>
         </header>
 
+        <div class="search-wrap" id="search-wrap">
+            <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+                <input
+                    type="search"
+                    id="search-input"
+                    class="search-input"
+                    role="combobox"
+                    aria-autocomplete="list"
+                    aria-expanded="false"
+                    aria-controls="search-results"
+                    aria-label="종목 검색 (한글, 초성, 코드, 티커)"
+                    autocomplete="off"
+                    spellcheck="false"
+                    placeholder="종목 검색: 안랩, ㅇㄹ, 한화에어로, NVDA, TIGER..."
+                >
+                <button type="button" class="search-clear" id="search-clear" hidden aria-label="검색어 지우기">×</button>
+            </div>
+            <ul id="search-results" class="search-results" role="listbox" hidden aria-label="검색 결과"></ul>
+        </div>
+
         <div class="status-bar">
             <div class="status-left">
                 <span class="live-dot is-loading" id="status-dot" aria-hidden="true"></span>
                 <span id="status-text">시세 조회 준비 중...</span>
             </div>
             <div class="status-actions">
+                <span class="sync-badge-pill" id="cloud-pill">기기 저장</span>
                 <button type="button" class="btn btn-sm" id="btn-refresh">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
                     새로고침
@@ -1051,6 +1262,15 @@
                 <button type="button" class="btn btn-sm" id="btn-auto-poll" aria-pressed="true">자동 30s</button>
             </div>
         </div>
+
+        <section class="import-banner" id="csync-banner" hidden aria-label="클라우드 자동 동기화 연결">
+            <div class="import-banner-title" id="csync-banner-title">클라우드 자동 동기화 설정이 감지되었습니다</div>
+            <p class="import-banner-desc" id="csync-banner-desc">URL 해시(#csync=) 설정은 서버로 전송되지 않으며 이 기기 브라우저에만 저장됩니다. 연결하고 최신 목록을 불러올까요?</p>
+            <div class="import-banner-actions">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-csync-accept">연결 및 불러오기</button>
+                <button type="button" class="btn btn-sm" id="btn-csync-cancel">취소</button>
+            </div>
+        </section>
 
         <section class="import-banner" id="import-banner" hidden aria-label="공유된 관심종목 가져오기">
             <div class="import-banner-title" id="import-banner-title">공유된 관심종목 목록이 감지되었습니다</div>
@@ -1162,9 +1382,61 @@
     <dialog class="modal-dialog" id="dlg-sync" closedby="any" aria-labelledby="dlg-sync-title">
         <div class="modal-head">
             <h1 id="dlg-sync-title">PC↔모바일 동기화 · 백업</h1>
-            <button type="button" class="btn btn-sm" id="btn-dlg-sync-close" aria-label="창 닫기">닫기</button>
+            <button type="button" class="btn btn-sm" id="btn-dlg-sync-close" aria-label="창 닫기" autofocus>닫기</button>
         </div>
         <div class="modal-body">
+            <div class="cloud-box">
+                <div class="cloud-head">
+                    <span class="cloud-title">클라우드 자동 동기화 (폰↔PC 실시간)</span>
+                    <span class="sync-badge-pill" id="cloud-modal-badge">미연결</span>
+                </div>
+                <div class="modal-tabs" role="group" aria-label="동기화 방식">
+                    <button type="button" class="seg-btn" id="tab-gist" data-sync-tab="gist" aria-pressed="true">GitHub 비공개 Gist</button>
+                    <button type="button" class="seg-btn" id="tab-worker" data-sync-tab="worker" aria-pressed="false">Cloudflare Worker</button>
+                </div>
+
+                <div class="modal-tab-panel" id="panel-gist">
+                    <p class="hint" style="margin:0 0 8px;">GitHub Settings → Developer settings → Tokens (classic)에서 <strong>gist 권한만 체크</strong>한 토큰을 입력하면, 공개 저장소와 완전히 분리된 비공개 Gist에 자동 저장됩니다.</p>
+                    <div class="field" style="margin-bottom:7px;">
+                        <label for="f-gist-token">GitHub 토큰 (gist 권한)</label>
+                        <input type="password" id="f-gist-token" autocomplete="off" spellcheck="false" placeholder="ghp_... 또는 github_pat_...">
+                    </div>
+                    <div class="field" style="margin-bottom:8px;">
+                        <label for="f-gist-id">Gist ID (비워두면 새로 생성)</label>
+                        <input type="text" id="f-gist-id" autocomplete="off" spellcheck="false" placeholder="기존 기기와 연결할 때만 입력">
+                    </div>
+                    <div class="sync-row">
+                        <button type="button" class="btn btn-primary btn-sm" id="btn-gist-connect">연결·저장</button>
+                        <button type="button" class="btn btn-sm" id="btn-gist-pull">지금 불러오기</button>
+                    </div>
+                </div>
+
+                <div class="modal-tab-panel" id="panel-worker" hidden>
+                    <p class="hint" style="margin:0 0 8px;">Cloudflare Worker(`worker.js`) 주소를 연결하면 <strong>국장 KRX 0초 실시간 시세 + KV 자동 동기화</strong>가 동시에 켜집니다.</p>
+                    <div class="field" style="margin-bottom:7px;">
+                        <label for="f-worker-url">Worker URL</label>
+                        <input type="url" id="f-worker-url" autocomplete="off" spellcheck="false" placeholder="https://wer-watchlist-api.xxx.workers.dev">
+                    </div>
+                    <div class="field" style="margin-bottom:8px;">
+                        <label for="f-worker-pin">동기화 PIN</label>
+                        <input type="password" id="f-worker-pin" autocomplete="off" spellcheck="false" placeholder="wrangler secret으로 설정한 PIN">
+                    </div>
+                    <div class="sync-row">
+                        <button type="button" class="btn btn-primary btn-sm" id="btn-worker-connect">연결·테스트</button>
+                        <button type="button" class="btn btn-sm" id="btn-worker-pull">지금 불러오기</button>
+                    </div>
+                </div>
+
+                <div class="cloud-status-txt" id="cloud-status-txt">연결되지 않음 · 현재 이 기기 브라우저에만 저장됩니다.</div>
+                <div class="sync-row" id="cloud-connected-actions" hidden>
+                    <button type="button" class="btn btn-sm btn-active" id="btn-show-pair-qr">폰 자동 연결 QR</button>
+                    <button type="button" class="btn btn-sm btn-danger" id="btn-cloud-disconnect">연결 해제</button>
+                </div>
+                <div class="cloud-warn" id="pair-qr-warn" hidden>주의: 폰 자동 연결 QR에는 동기화 키(토큰/PIN)가 포함됩니다. 본인 스마트폰 카메라로만 스캔하고 외부에 공유하지 마세요.</div>
+            </div>
+
+            <div class="divider"></div>
+
             <div class="qr-panel">
                 <div class="qr-box" id="qr-box">
                     <span class="hint">QR 생성 준비 중...</span>
@@ -1173,7 +1445,7 @@
             </div>
 
             <div class="sync-row">
-                <button type="button" class="btn btn-primary" id="btn-copy-sync-url" autofocus>동기화 링크 복사</button>
+                <button type="button" class="btn btn-primary" id="btn-copy-sync-url">일회성 공유 링크 복사</button>
                 <button type="button" class="btn" id="btn-copy-json">JSON 복사</button>
             </div>
 
@@ -1211,10 +1483,14 @@
         'use strict';
 
         const STORAGE_KEY = 'wer_personal_watchlist_v1';
+        const META_KEY = 'wer_personal_watchlist_meta_v1';
+        const SYNC_KEY = 'wer_personal_sync_v1';
         const PREFS_KEY = 'wer_personal_watchlist_prefs_v1';
+        const GIST_FILENAME = 'wer_watchlist.json';
         const SYMBOL_RE = /^[A-Z0-9_.-]{1,16}:[A-Z0-9_.\-!/]{1,24}$/;
         const GROUP_ALL = '__ALL__';
         const POLL_MS = 30000;
+        const CHOSUNG_TABLE = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
 
         const DEFAULT_SAMPLES = [
             { symbol: 'KRX:005930', name: '삼성전자', group: '국내', memo: '샘플 종목 (편집·삭제 가능)' },
@@ -1299,6 +1575,28 @@
                 const unique = Array.from(new Set(symbols.filter((s) => SYMBOL_RE.test(s))));
                 if (!unique.length) return map;
 
+                // Optional Cloudflare Worker real-time proxy (0-sec KRX + TradingView non-KRX)
+                if (syncCfg.mode === 'worker' && syncCfg.workerUrl) {
+                    try {
+                        const base = syncCfg.workerUrl.replace(/\/+$/, '');
+                        const wr = await fetch(`${base}/api/quotes`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ symbols: unique })
+                        });
+                        if (wr.ok) {
+                            const wj = await wr.json();
+                            const qObj = wj && wj.quotes && typeof wj.quotes === 'object' ? wj.quotes : {};
+                            Object.entries(qObj).forEach(([sym, q]) => {
+                                if (q && typeof q === 'object') map.set(sym, q);
+                            });
+                            if (map.size > 0) return map;
+                        }
+                    } catch {
+                        // Fall through cleanly to public TradingView scanner
+                    }
+                }
+
                 const body = JSON.stringify({
                     symbols: { tickers: unique },
                     columns: SCAN_COLUMNS
@@ -1373,19 +1671,42 @@
 
         /* State */
         let items = loadItems();
+        let metaState = loadMeta();
+        let syncCfg = loadSyncCfg();
         let prefs = loadPrefs();
         let activeGroup = GROUP_ALL;
         let editMode = false;
         let editingIndex = -1;
         let pendingImportItems = null;
+        let pendingCloudCfg = null;
         let quotesMap = new Map();
         let isFetching = false;
         let hasLoadedOnce = false;
         let openChartSymbols = new Set();
         let pollTimer = null;
+        let pushTimer = null;
         let toastTimer = null;
+        let symbolCatalog = [];
+        let catalogLoaded = false;
+        let searchActiveIdx = -1;
+        let currentSearchMatches = [];
+        let qrMode = 'share'; // 'share' | 'pair'
 
         /* Elements */
+        const elSearchWrap = document.getElementById('search-wrap');
+        const elSearchInput = document.getElementById('search-input');
+        const elSearchClear = document.getElementById('search-clear');
+        const elSearchResults = document.getElementById('search-results');
+        const elCloudPill = document.getElementById('cloud-pill');
+        const elCloudModalBadge = document.getElementById('cloud-modal-badge');
+        const elCloudStatusTxt = document.getElementById('cloud-status-txt');
+        const elCloudConnectedActions = document.getElementById('cloud-connected-actions');
+        const elPairQrWarn = document.getElementById('pair-qr-warn');
+        const elFGistToken = document.getElementById('f-gist-token');
+        const elFGistId = document.getElementById('f-gist-id');
+        const elFWorkerUrl = document.getElementById('f-worker-url');
+        const elFWorkerPin = document.getElementById('f-worker-pin');
+        const elCsyncBanner = document.getElementById('csync-banner');
         const elMeta = document.getElementById('meta-line');
         const elStatusDot = document.getElementById('status-dot');
         const elStatusText = document.getElementById('status-text');
@@ -1523,12 +1844,408 @@
             }
         }
 
-        function saveItems() {
+        function loadMeta() {
+            try {
+                const raw = localStorage.getItem(META_KEY);
+                const parsed = raw ? JSON.parse(raw) : {};
+                return { updatedAt: typeof parsed.updatedAt === 'number' ? parsed.updatedAt : 0 };
+            } catch {
+                return { updatedAt: 0 };
+            }
+        }
+
+        function saveMeta() {
+            try {
+                localStorage.setItem(META_KEY, JSON.stringify(metaState));
+            } catch {
+                // Non-fatal
+            }
+        }
+
+        function loadSyncCfg() {
+            try {
+                const raw = localStorage.getItem(SYNC_KEY);
+                if (!raw) return { mode: 'none', token: '', gistId: '', workerUrl: '', pin: '' };
+                const p = JSON.parse(raw);
+                const mode = p.mode === 'gist' || p.mode === 'worker' ? p.mode : 'none';
+                return {
+                    mode,
+                    token: String(p.token || '').trim(),
+                    gistId: String(p.gistId || '').trim(),
+                    workerUrl: String(p.workerUrl || '').trim().replace(/\/+$/, ''),
+                    pin: String(p.pin || '').trim()
+                };
+            } catch {
+                return { mode: 'none', token: '', gistId: '', workerUrl: '', pin: '' };
+            }
+        }
+
+        function saveSyncCfg() {
+            try {
+                localStorage.setItem(SYNC_KEY, JSON.stringify(syncCfg));
+            } catch {
+                // Non-fatal
+            }
+        }
+
+        function saveItems(skipCloudPush = false) {
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+                if (!skipCloudPush) {
+                    metaState.updatedAt = Date.now();
+                    saveMeta();
+                    scheduleCloudPush();
+                }
             } catch {
                 showToast('브라우저 저장소 쓰기에 실패했습니다.');
             }
+        }
+
+        /* Cloud Auto-Sync Engine (GitHub Secret Gist / Cloudflare Worker) */
+        function setCloudUiState(state, label) {
+            elCloudPill.className = 'sync-badge-pill';
+            elCloudModalBadge.className = 'sync-badge-pill';
+            if (state === 'connected') {
+                elCloudPill.classList.add('is-connected');
+                elCloudModalBadge.classList.add('is-connected');
+            } else if (state === 'syncing') {
+                elCloudPill.classList.add('is-syncing');
+                elCloudModalBadge.classList.add('is-syncing');
+            } else if (state === 'error') {
+                elCloudPill.classList.add('is-error');
+                elCloudModalBadge.classList.add('is-error');
+            }
+            elCloudPill.textContent = label;
+            elCloudModalBadge.textContent = label;
+        }
+
+        function refreshCloudStatusText(extraMsg = '') {
+            if (syncCfg.mode === 'gist' && syncCfg.token && syncCfg.gistId) {
+                setCloudUiState('connected', 'Gist 자동동기화');
+                elCloudConnectedActions.hidden = false;
+                elCloudStatusTxt.textContent = extraMsg || `GitHub 비공개 Gist(${syncCfg.gistId.slice(0, 8)}…) 연결됨 · 편집 시 자동 저장됩니다.`;
+            } else if (syncCfg.mode === 'worker' && syncCfg.workerUrl && syncCfg.pin) {
+                setCloudUiState('connected', 'Worker 실시간');
+                elCloudConnectedActions.hidden = false;
+                elCloudStatusTxt.textContent = extraMsg || `Cloudflare Worker(${syncCfg.workerUrl}) 연결됨 · KRX 0초 실시간 + 자동 동기화`;
+            } else {
+                setCloudUiState('none', '기기 저장');
+                elCloudConnectedActions.hidden = true;
+                elPairQrWarn.hidden = true;
+                elCloudStatusTxt.textContent = extraMsg || '연결되지 않음 · 현재 이 기기 브라우저에만 저장됩니다.';
+            }
+        }
+
+        async function pushToGist(cfg, payload) {
+            const headers = {
+                Authorization: `Bearer ${cfg.token}`,
+                Accept: 'application/vnd.github+json',
+                'Content-Type': 'application/json'
+            };
+            const files = {
+                [GIST_FILENAME]: { content: JSON.stringify(payload, null, 2) }
+            };
+            if (!cfg.gistId) {
+                const resp = await fetch('https://api.github.com/gists', {
+                    method: 'POST',
+                    headers,
+                    body: JSON.stringify({
+                        description: 'Weekly Economy Review — Personal Watchlist (private)',
+                        public: false,
+                        files
+                    })
+                });
+                if (!resp.ok) throw new Error(`Gist 생성 실패 (${resp.status})`);
+                const created = await resp.json();
+                return created.id;
+            }
+            const resp = await fetch(`https://api.github.com/gists/${encodeURIComponent(cfg.gistId)}`, {
+                method: 'PATCH',
+                headers,
+                body: JSON.stringify({ files })
+            });
+            if (!resp.ok) throw new Error(`Gist 저장 실패 (${resp.status})`);
+            return cfg.gistId;
+        }
+
+        async function pullFromGist(cfg) {
+            const resp = await fetch(`https://api.github.com/gists/${encodeURIComponent(cfg.gistId)}`, {
+                headers: {
+                    Authorization: `Bearer ${cfg.token}`,
+                    Accept: 'application/vnd.github+json'
+                },
+                cache: 'no-store'
+            });
+            if (!resp.ok) throw new Error(`Gist 조회 실패 (${resp.status})`);
+            const data = await resp.json();
+            const fileObj = data.files && data.files[GIST_FILENAME];
+            if (!fileObj || !fileObj.content) return null;
+            const parsed = JSON.parse(fileObj.content);
+            if (!parsed || !Array.isArray(parsed.items)) return null;
+            return {
+                updatedAt: typeof parsed.updatedAt === 'number' ? parsed.updatedAt : 0,
+                items: parsed.items.map(sanitizeItem).filter(Boolean)
+            };
+        }
+
+        async function pushToWorker(cfg, payload) {
+            const resp = await fetch(`${cfg.workerUrl}/api/watchlist`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-Watchlist-Pin': cfg.pin
+                },
+                body: JSON.stringify(payload)
+            });
+            if (!resp.ok) throw new Error(`Worker 저장 실패 (${resp.status})`);
+        }
+
+        async function pullFromWorker(cfg) {
+            const resp = await fetch(`${cfg.workerUrl}/api/watchlist`, {
+                headers: { 'X-Watchlist-Pin': cfg.pin },
+                cache: 'no-store'
+            });
+            if (!resp.ok) throw new Error(`Worker 조회 실패 (${resp.status})`);
+            const parsed = await resp.json();
+            if (!parsed || !Array.isArray(parsed.items)) return null;
+            return {
+                updatedAt: typeof parsed.updatedAt === 'number' ? parsed.updatedAt : 0,
+                items: parsed.items.map(sanitizeItem).filter(Boolean)
+            };
+        }
+
+        function scheduleCloudPush() {
+            if (syncCfg.mode === 'none') return;
+            if (syncCfg.mode === 'gist' && (!syncCfg.token || !syncCfg.gistId)) return;
+            if (syncCfg.mode === 'worker' && (!syncCfg.workerUrl || !syncCfg.pin)) return;
+            clearTimeout(pushTimer);
+            setCloudUiState('syncing', '동기화 중…');
+            pushTimer = setTimeout(async () => {
+                try {
+                    const payload = { updatedAt: metaState.updatedAt, items };
+                    if (syncCfg.mode === 'gist') {
+                        await pushToGist(syncCfg, payload);
+                    } else if (syncCfg.mode === 'worker') {
+                        await pushToWorker(syncCfg, payload);
+                    }
+                    refreshCloudStatusText(`마지막 자동 저장 ${nowTimeStr()}`);
+                } catch (err) {
+                    setCloudUiState('error', '동기화 오류');
+                    elCloudStatusTxt.textContent = `자동 저장 실패: ${err.message}`;
+                }
+            }, 800);
+        }
+
+        async function pullCloudIfConfigured(forceApply = false) {
+            if (syncCfg.mode === 'none') return false;
+            try {
+                setCloudUiState('syncing', '불러오는 중…');
+                let remote = null;
+                if (syncCfg.mode === 'gist' && syncCfg.token && syncCfg.gistId) {
+                    remote = await pullFromGist(syncCfg);
+                } else if (syncCfg.mode === 'worker' && syncCfg.workerUrl && syncCfg.pin) {
+                    remote = await pullFromWorker(syncCfg);
+                } else {
+                    refreshCloudStatusText();
+                    return false;
+                }
+                if (remote && remote.items.length && (forceApply || remote.updatedAt > metaState.updatedAt)) {
+                    items = remote.items;
+                    metaState.updatedAt = remote.updatedAt || Date.now();
+                    saveMeta();
+                    saveItems(true);
+                    renderAll();
+                    refreshQuotes(true);
+                    refreshCloudStatusText(`클라우드에서 ${items.length}종목 반영 (${nowTimeStr()})`);
+                    return true;
+                }
+                refreshCloudStatusText(`최신 상태 확인 (${nowTimeStr()})`);
+                return false;
+            } catch (err) {
+                setCloudUiState('error', '동기화 오류');
+                elCloudStatusTxt.textContent = `불러오기 실패: ${err.message}`;
+                return false;
+            }
+        }
+
+        /* Korean Chosung & Instant Search Engine */
+        function extractChosung(str) {
+            let out = '';
+            const s = String(str || '');
+            for (let i = 0; i < s.length; i += 1) {
+                const code = s.charCodeAt(i);
+                if (code >= 0xAC00 && code <= 0xD7A3) {
+                    out += CHOSUNG_TABLE[Math.floor((code - 0xAC00) / 588)];
+                } else {
+                    out += s[i].toLowerCase();
+                }
+            }
+            return out;
+        }
+
+        function isChosungOnly(str) {
+            return /^[ㄱ-ㅎ\s]+$/.test(str);
+        }
+
+        function buildFallbackCatalog() {
+            return [...CYBER_PRESETS, ...QUICK_PRESETS].map((p) => ({
+                symbol: p.symbol,
+                name: p.name,
+                group: p.group,
+                aliases: '',
+                lowerName: p.name.toLowerCase(),
+                lowerSym: p.symbol.toLowerCase(),
+                lowerAlias: '',
+                choName: extractChosung(p.name)
+            }));
+        }
+
+        async function loadSymbolCatalog() {
+            if (catalogLoaded) return;
+            catalogLoaded = true;
+            symbolCatalog = buildFallbackCatalog();
+            try {
+                const resp = await fetch('./symbols.json', { cache: 'force-cache' });
+                if (!resp.ok) return;
+                const rows = await resp.json();
+                if (!Array.isArray(rows) || !rows.length) return;
+                symbolCatalog = rows.map((r) => {
+                    const sym = String(r[0] || '');
+                    const name = String(r[1] || '');
+                    const group = String(r[2] || '기타');
+                    const aliases = String(r[3] || '');
+                    return {
+                        symbol: sym,
+                        name,
+                        group,
+                        aliases,
+                        lowerName: name.toLowerCase(),
+                        lowerSym: sym.toLowerCase(),
+                        lowerAlias: aliases.toLowerCase(),
+                        choName: extractChosung(name)
+                    };
+                });
+            } catch {
+                // Keep fallback catalog silently
+            }
+        }
+
+        function searchSymbols(query) {
+            const q = String(query || '').trim().toLowerCase();
+            if (!q) return [];
+            const qNoSpace = q.replace(/\s+/g, '');
+            const choMode = isChosungOnly(q);
+            const scored = [];
+            for (let i = 0; i < symbolCatalog.length; i += 1) {
+                const e = symbolCatalog[i];
+                let score = 0;
+                if (e.lowerName === q) score = 100;
+                else if (e.lowerName.startsWith(q)) score = 85;
+                else if (e.lowerSym.endsWith(':' + q) || e.lowerSym === q) score = 82;
+                else if (e.lowerName.replace(/\s+/g, '').includes(qNoSpace)) score = 65;
+                else if (e.lowerSym.includes(qNoSpace)) score = 58;
+                else if (e.lowerAlias && e.lowerAlias.includes(q)) score = 48;
+                else if (choMode && e.choName.replace(/\s+/g, '').includes(qNoSpace)) score = 44;
+                if (score > 0) {
+                    // Slight preference for curated/shorter early entries
+                    scored.push({ e, score: score - Math.min(i * 0.002, 8) });
+                }
+            }
+            scored.sort((a, b) => b.score - a.score);
+            return scored.slice(0, 12).map((x) => x.e);
+        }
+
+        function hideSearchResults() {
+            elSearchResults.hidden = true;
+            elSearchInput.setAttribute('aria-expanded', 'false');
+            searchActiveIdx = -1;
+        }
+
+        function addSymbolEntry(entry) {
+            if (!entry || !SYMBOL_RE.test(entry.symbol)) return;
+            const existing = items.find((x) => x.symbol === entry.symbol);
+            if (existing) {
+                showToast(`${entry.name} 이미 등록되어 있습니다.`);
+                return;
+            }
+            items.unshift({
+                symbol: entry.symbol,
+                name: entry.name.slice(0, 32),
+                group: entry.group.slice(0, 20) || '기본',
+                memo: ''
+            });
+            saveItems();
+            renderAll();
+            refreshQuotes(true);
+            showToast(`${entry.name} 추가됨`);
+            elSearchInput.value = '';
+            elSearchClear.hidden = true;
+            hideSearchResults();
+        }
+
+        function renderSearchResults() {
+            const q = elSearchInput.value.trim();
+            elSearchClear.hidden = !q;
+            if (!q) {
+                hideSearchResults();
+                return;
+            }
+            currentSearchMatches = searchSymbols(q);
+            searchActiveIdx = currentSearchMatches.length ? 0 : -1;
+            elSearchResults.textContent = '';
+
+            if (!currentSearchMatches.length) {
+                const empty = document.createElement('li');
+                empty.className = 'search-opt-empty';
+                empty.textContent = `"${q}" 검색 결과가 없습니다. 우측 상단 "종목 추가"에서 코드를 직접 입력하세요.`;
+                elSearchResults.appendChild(empty);
+            } else {
+                const existingSet = new Set(items.map((x) => x.symbol));
+                currentSearchMatches.forEach((e, idx) => {
+                    const li = document.createElement('li');
+                    li.className = `search-opt ${idx === searchActiveIdx ? 'is-active' : ''}`.trim();
+                    li.setAttribute('role', 'option');
+                    li.setAttribute('aria-selected', idx === searchActiveIdx ? 'true' : 'false');
+
+                    const meta = document.createElement('div');
+                    meta.className = 'search-opt-meta';
+                    const top = document.createElement('div');
+                    top.className = 'search-opt-top';
+                    const nm = document.createElement('span');
+                    nm.className = 'search-opt-name';
+                    nm.textContent = e.name;
+                    const grp = document.createElement('span');
+                    grp.className = 'wl-badge wl-group-badge';
+                    grp.textContent = e.group;
+                    top.appendChild(nm);
+                    top.appendChild(grp);
+                    const sym = document.createElement('div');
+                    sym.className = 'search-opt-sym';
+                    sym.textContent = e.symbol;
+                    meta.appendChild(top);
+                    meta.appendChild(sym);
+
+                    const actBtn = document.createElement('button');
+                    actBtn.type = 'button';
+                    const isAdded = existingSet.has(e.symbol);
+                    actBtn.className = `btn btn-sm ${isAdded ? '' : 'btn-primary'}`.trim();
+                    actBtn.textContent = isAdded ? '등록됨' : '+ 추가';
+                    actBtn.disabled = isAdded;
+                    actBtn.addEventListener('click', (ev) => {
+                        ev.stopPropagation();
+                        addSymbolEntry(e);
+                    });
+
+                    li.appendChild(meta);
+                    li.appendChild(actBtn);
+                    li.addEventListener('click', () => {
+                        if (!isAdded) addSymbolEntry(e);
+                    });
+                    elSearchResults.appendChild(li);
+                });
+            }
+            elSearchResults.hidden = false;
+            elSearchInput.setAttribute('aria-expanded', 'true');
         }
 
         function loadPrefs() {
@@ -1568,13 +2285,8 @@
         }
 
         /* UTF-8 Base64URL Hash Sync */
-        function encodeWatchlistHash(list) {
-            const compact = list.map((it) => {
-                const obj = { s: it.symbol, n: it.name, g: it.group };
-                if (it.memo) obj.m = it.memo;
-                return obj;
-            });
-            const bytes = new TextEncoder().encode(JSON.stringify(compact));
+        function encodeJsonHash(obj) {
+            const bytes = new TextEncoder().encode(JSON.stringify(obj));
             let bin = '';
             for (let i = 0; i < bytes.length; i += 1) {
                 bin += String.fromCharCode(bytes[i]);
@@ -1582,7 +2294,7 @@
             return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
         }
 
-        function decodeWatchlistHash(hashVal) {
+        function decodeJsonHash(hashVal) {
             try {
                 const b64 = hashVal.replace(/-/g, '+').replace(/_/g, '/');
                 const pad = b64.length % 4 ? '='.repeat(4 - (b64.length % 4)) : '';
@@ -1591,13 +2303,26 @@
                 for (let i = 0; i < bin.length; i += 1) {
                     bytes[i] = bin.charCodeAt(i);
                 }
-                const parsed = JSON.parse(new TextDecoder().decode(bytes));
-                if (!Array.isArray(parsed)) return null;
-                const clean = parsed.map(sanitizeItem).filter(Boolean);
-                return clean.length ? clean : null;
+                return JSON.parse(new TextDecoder().decode(bytes));
             } catch {
                 return null;
             }
+        }
+
+        function encodeWatchlistHash(list) {
+            const compact = list.map((it) => {
+                const obj = { s: it.symbol, n: it.name, g: it.group };
+                if (it.memo) obj.m = it.memo;
+                return obj;
+            });
+            return encodeJsonHash(compact);
+        }
+
+        function decodeWatchlistHash(hashVal) {
+            const parsed = decodeJsonHash(hashVal);
+            if (!Array.isArray(parsed)) return null;
+            const clean = parsed.map(sanitizeItem).filter(Boolean);
+            return clean.length ? clean : null;
         }
 
         function buildSyncUrl() {
@@ -1606,8 +2331,34 @@
             return `${base}#wl=${encodeWatchlistHash(items)}`;
         }
 
+        function buildCloudPairUrl() {
+            const base = window.location.href.split('#')[0];
+            const payload = syncCfg.mode === 'gist'
+                ? { m: 'gist', t: syncCfg.token, id: syncCfg.gistId }
+                : { m: 'worker', u: syncCfg.workerUrl, p: syncCfg.pin };
+            return `${base}#csync=${encodeJsonHash(payload)}`;
+        }
+
         function checkIncomingHash() {
             const h = window.location.hash || '';
+            if (h.startsWith('#csync=')) {
+                const parsed = decodeJsonHash(h.slice(7));
+                clearHash();
+                if (!parsed || (parsed.m !== 'gist' && parsed.m !== 'worker')) {
+                    showToast('클라우드 연결 링크 형식이 올바르지 않습니다.');
+                    return;
+                }
+                if (parsed.m === 'gist' && parsed.t && parsed.id) {
+                    pendingCloudCfg = { mode: 'gist', token: String(parsed.t), gistId: String(parsed.id), workerUrl: '', pin: '' };
+                } else if (parsed.m === 'worker' && parsed.u && parsed.p) {
+                    pendingCloudCfg = { mode: 'worker', token: '', gistId: '', workerUrl: String(parsed.u).replace(/\/+$/, ''), pin: String(parsed.p) };
+                } else {
+                    showToast('클라우드 연결 정보가 누락되어 있습니다.');
+                    return;
+                }
+                elCsyncBanner.hidden = false;
+                return;
+            }
             if (!h.startsWith('#wl=')) return;
             const decoded = decodeWatchlistHash(h.slice(4));
             if (!decoded) {
@@ -2403,63 +3154,85 @@
             elDlgItem.showModal();
         }
 
-        /* Sync / QR modal */
-        function openSyncDialog() {
-            const syncUrl = buildSyncUrl();
-            elJsonBackup.value = JSON.stringify(items, null, 2);
+        function renderQrIntoBox(targetUrl, captionText) {
             elQrBox.textContent = '';
-
-            if (syncUrl.length > 2100) {
+            if (targetUrl.length > 2100) {
                 const msg = document.createElement('span');
                 msg.className = 'hint';
                 msg.style.textAlign = 'center';
-                msg.textContent = '목록이 커서 QR 한도를 초과했습니다. 아래 링크 복사 또는 JSON 백업을 사용해 주세요.';
+                msg.textContent = '데이터가 커서 QR 한도를 초과했습니다. 링크 복사 또는 JSON 백업을 사용해 주세요.';
                 elQrBox.appendChild(msg);
-                elQrCaption.textContent = `동기화 링크 길이: ${syncUrl.length}자 (QR 권장 최대 2,100자)`;
-            } else if (typeof window.qrcode === 'function') {
-                try {
-                    const qr = window.qrcode(0, 'M');
-                    qr.addData(syncUrl);
-                    qr.make();
-                    const moduleCount = qr.getModuleCount();
-                    const ns = 'http://www.w3.org/2000/svg';
-                    const svg = document.createElementNS(ns, 'svg');
-                    svg.setAttribute('viewBox', `0 0 ${moduleCount} ${moduleCount}`);
-                    svg.setAttribute('role', 'img');
-                    svg.setAttribute('aria-label', '관심종목 동기화 QR 코드');
-                    svg.setAttribute('shape-rendering', 'crispEdges');
-                    const bg = document.createElementNS(ns, 'rect');
-                    bg.setAttribute('width', String(moduleCount));
-                    bg.setAttribute('height', String(moduleCount));
-                    bg.setAttribute('fill', '#ffffff');
-                    svg.appendChild(bg);
-                    let pathD = '';
-                    for (let r = 0; r < moduleCount; r += 1) {
-                        for (let c = 0; c < moduleCount; c += 1) {
-                            if (qr.isDark(r, c)) {
-                                pathD += `M${c},${r}h1v1h-1z`;
-                            }
-                        }
-                    }
-                    const p = document.createElementNS(ns, 'path');
-                    p.setAttribute('d', pathD);
-                    p.setAttribute('fill', '#0f172a');
-                    svg.appendChild(p);
-                    elQrBox.appendChild(svg);
-                    elQrCaption.textContent = `스마트폰 카메라로 스캔하면 현재 ${items.length}개 종목을 폰으로 바로 가져올 수 있습니다. (외부 QR 서버 미사용)`;
-                } catch {
-                    const msg = document.createElement('span');
-                    msg.className = 'hint';
-                    msg.textContent = 'QR 생성에 실패했습니다. 아래 동기화 링크 복사를 이용해 주세요.';
-                    elQrBox.appendChild(msg);
-                }
-            } else {
+                elQrCaption.textContent = `링크 길이: ${targetUrl.length}자 (QR 권장 최대 2,100자)`;
+                return;
+            }
+            if (typeof window.qrcode !== 'function') {
                 const msg = document.createElement('span');
                 msg.className = 'hint';
-                msg.textContent = 'QR 라이브러리를 불러오지 못했습니다. 아래 동기화 링크 복사를 이용해 주세요.';
+                msg.textContent = 'QR 라이브러리를 불러오지 못했습니다. 아래 링크 복사를 이용해 주세요.';
+                elQrBox.appendChild(msg);
+                return;
+            }
+            try {
+                const qr = window.qrcode(0, 'M');
+                qr.addData(targetUrl);
+                qr.make();
+                const moduleCount = qr.getModuleCount();
+                const ns = 'http://www.w3.org/2000/svg';
+                const svg = document.createElementNS(ns, 'svg');
+                svg.setAttribute('viewBox', `0 0 ${moduleCount} ${moduleCount}`);
+                svg.setAttribute('role', 'img');
+                svg.setAttribute('aria-label', '관심종목 동기화 QR 코드');
+                svg.setAttribute('shape-rendering', 'crispEdges');
+                const bg = document.createElementNS(ns, 'rect');
+                bg.setAttribute('width', String(moduleCount));
+                bg.setAttribute('height', String(moduleCount));
+                bg.setAttribute('fill', '#ffffff');
+                svg.appendChild(bg);
+                let pathD = '';
+                for (let r = 0; r < moduleCount; r += 1) {
+                    for (let c = 0; c < moduleCount; c += 1) {
+                        if (qr.isDark(r, c)) {
+                            pathD += `M${c},${r}h1v1h-1z`;
+                        }
+                    }
+                }
+                const p = document.createElementNS(ns, 'path');
+                p.setAttribute('d', pathD);
+                p.setAttribute('fill', '#0f172a');
+                svg.appendChild(p);
+                elQrBox.appendChild(svg);
+                elQrCaption.textContent = captionText;
+            } catch {
+                const msg = document.createElement('span');
+                msg.className = 'hint';
+                msg.textContent = 'QR 생성에 실패했습니다. 아래 링크 복사를 이용해 주세요.';
                 elQrBox.appendChild(msg);
             }
+        }
 
+        function switchSyncTab(tabName) {
+            const isWorker = tabName === 'worker';
+            document.getElementById('tab-gist').setAttribute('aria-pressed', isWorker ? 'false' : 'true');
+            document.getElementById('tab-worker').setAttribute('aria-pressed', isWorker ? 'true' : 'false');
+            document.getElementById('panel-gist').hidden = isWorker;
+            document.getElementById('panel-worker').hidden = !isWorker;
+        }
+
+        /* Sync / QR modal */
+        function openSyncDialog() {
+            qrMode = 'share';
+            elPairQrWarn.hidden = true;
+            elFGistToken.value = syncCfg.token || '';
+            elFGistId.value = syncCfg.gistId || '';
+            elFWorkerUrl.value = syncCfg.workerUrl || '';
+            elFWorkerPin.value = syncCfg.pin || '';
+            switchSyncTab(syncCfg.mode === 'worker' ? 'worker' : 'gist');
+            refreshCloudStatusText();
+            elJsonBackup.value = JSON.stringify(items, null, 2);
+            renderQrIntoBox(
+                buildSyncUrl(),
+                `스마트폰 카메라로 스캔하면 현재 ${items.length}개 종목을 폰으로 바로 가져올 수 있습니다. (외부 QR 서버 미사용)`
+            );
             elDlgSync.showModal();
         }
 
@@ -2662,18 +3435,194 @@
             showToast('샘플 4개 종목으로 초기화했습니다.');
         });
 
+        /* Search bar events */
+        elSearchInput.addEventListener('input', renderSearchResults);
+        elSearchInput.addEventListener('focus', () => {
+            if (elSearchInput.value.trim()) renderSearchResults();
+        });
+        elSearchInput.addEventListener('keydown', (e) => {
+            if (elSearchResults.hidden || !currentSearchMatches.length) {
+                if (e.key === 'Escape') hideSearchResults();
+                return;
+            }
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                searchActiveIdx = (searchActiveIdx + 1) % currentSearchMatches.length;
+                elSearchResults.querySelectorAll('.search-opt').forEach((el, i) => {
+                    el.classList.toggle('is-active', i === searchActiveIdx);
+                    el.setAttribute('aria-selected', i === searchActiveIdx ? 'true' : 'false');
+                });
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                searchActiveIdx = (searchActiveIdx - 1 + currentSearchMatches.length) % currentSearchMatches.length;
+                elSearchResults.querySelectorAll('.search-opt').forEach((el, i) => {
+                    el.classList.toggle('is-active', i === searchActiveIdx);
+                    el.setAttribute('aria-selected', i === searchActiveIdx ? 'true' : 'false');
+                });
+            } else if (e.key === 'Enter' && searchActiveIdx >= 0) {
+                e.preventDefault();
+                addSymbolEntry(currentSearchMatches[searchActiveIdx]);
+            } else if (e.key === 'Escape') {
+                hideSearchResults();
+            }
+        });
+        elSearchClear.addEventListener('click', () => {
+            elSearchInput.value = '';
+            elSearchClear.hidden = true;
+            hideSearchResults();
+            elSearchInput.focus();
+        });
+        document.addEventListener('pointerdown', (e) => {
+            if (!elSearchWrap.contains(e.target)) {
+                hideSearchResults();
+            }
+        });
+
+        /* Cloud Auto-Sync modal controls */
+        document.getElementById('tab-gist').addEventListener('click', () => switchSyncTab('gist'));
+        document.getElementById('tab-worker').addEventListener('click', () => switchSyncTab('worker'));
+
+        document.getElementById('btn-gist-connect').addEventListener('click', async () => {
+            const token = elFGistToken.value.trim();
+            const existingId = elFGistId.value.trim();
+            if (!token) {
+                showToast('GitHub 토큰을 입력해 주세요.');
+                return;
+            }
+            try {
+                setCloudUiState('syncing', '연결 중…');
+                if (existingId) {
+                    const tmpCfg = { mode: 'gist', token, gistId: existingId, workerUrl: '', pin: '' };
+                    const remote = await pullFromGist(tmpCfg);
+                    syncCfg = tmpCfg;
+                    saveSyncCfg();
+                    if (remote && remote.items.length) {
+                        items = remote.items;
+                        metaState.updatedAt = remote.updatedAt || Date.now();
+                        saveMeta();
+                        saveItems(true);
+                        renderAll();
+                        refreshQuotes(true);
+                        refreshCloudStatusText(`기존 Gist 연결 완료 · ${items.length}종목 불러옴`);
+                    } else {
+                        await pushToGist(syncCfg, { updatedAt: metaState.updatedAt || Date.now(), items });
+                        refreshCloudStatusText(`기존 Gist 연결 완료 · 현재 ${items.length}종목 저장`);
+                    }
+                } else {
+                    const newId = await pushToGist({ mode: 'gist', token, gistId: '' }, { updatedAt: Date.now(), items });
+                    syncCfg = { mode: 'gist', token, gistId: newId, workerUrl: '', pin: '' };
+                    metaState.updatedAt = Date.now();
+                    saveMeta();
+                    saveSyncCfg();
+                    elFGistId.value = newId;
+                    refreshCloudStatusText(`새 비공개 Gist 생성 완료 (${newId.slice(0, 8)}…)`);
+                }
+                showToast('GitHub Gist 자동 동기화 연결됨');
+            } catch (err) {
+                setCloudUiState('error', '연결 실패');
+                elCloudStatusTxt.textContent = `연결 실패: ${err.message}`;
+                showToast(err.message);
+            }
+        });
+        document.getElementById('btn-gist-pull').addEventListener('click', () => pullCloudIfConfigured(true));
+
+        document.getElementById('btn-worker-connect').addEventListener('click', async () => {
+            const workerUrl = elFWorkerUrl.value.trim().replace(/\/+$/, '');
+            const pin = elFWorkerPin.value.trim();
+            if (!workerUrl || !pin) {
+                showToast('Worker URL과 PIN을 모두 입력해 주세요.');
+                return;
+            }
+            try {
+                setCloudUiState('syncing', '연결 중…');
+                const tmpCfg = { mode: 'worker', token: '', gistId: '', workerUrl, pin };
+                const remote = await pullFromWorker(tmpCfg);
+                syncCfg = tmpCfg;
+                saveSyncCfg();
+                if (remote && remote.items.length) {
+                    items = remote.items;
+                    metaState.updatedAt = remote.updatedAt || Date.now();
+                    saveMeta();
+                    saveItems(true);
+                    renderAll();
+                } else {
+                    await pushToWorker(syncCfg, { updatedAt: metaState.updatedAt || Date.now(), items });
+                }
+                refreshQuotes(false);
+                refreshCloudStatusText(`Cloudflare Worker 연결됨 (${workerUrl})`);
+                showToast('Worker 실시간 시세·동기화 연결됨');
+            } catch (err) {
+                setCloudUiState('error', '연결 실패');
+                elCloudStatusTxt.textContent = `연결 실패: ${err.message}`;
+                showToast(err.message);
+            }
+        });
+        document.getElementById('btn-worker-pull').addEventListener('click', () => pullCloudIfConfigured(true));
+
+        document.getElementById('btn-show-pair-qr').addEventListener('click', () => {
+            qrMode = qrMode === 'pair' ? 'share' : 'pair';
+            if (qrMode === 'pair') {
+                elPairQrWarn.hidden = false;
+                renderQrIntoBox(
+                    buildCloudPairUrl(),
+                    '폰 카메라로 스캔하면 클라우드 자동 동기화 설정이 1회 만에 연결됩니다.'
+                );
+            } else {
+                elPairQrWarn.hidden = true;
+                renderQrIntoBox(
+                    buildSyncUrl(),
+                    `스마트폰 카메라로 스캔하면 현재 ${items.length}개 종목을 폰으로 바로 가져올 수 있습니다. (외부 QR 서버 미사용)`
+                );
+            }
+        });
+        document.getElementById('btn-cloud-disconnect').addEventListener('click', () => {
+            syncCfg = { mode: 'none', token: '', gistId: '', workerUrl: '', pin: '' };
+            saveSyncCfg();
+            elFGistToken.value = '';
+            elFGistId.value = '';
+            elFWorkerUrl.value = '';
+            elFWorkerPin.value = '';
+            qrMode = 'share';
+            refreshCloudStatusText();
+            renderQrIntoBox(
+                buildSyncUrl(),
+                `스마트폰 카메라로 스캔하면 현재 ${items.length}개 종목을 폰으로 바로 가져올 수 있습니다. (외부 QR 서버 미사용)`
+            );
+            showToast('클라우드 동기화 연결을 해제했습니다.');
+        });
+
+        /* Cloud pairing hash banner */
+        document.getElementById('btn-csync-accept').addEventListener('click', async () => {
+            if (!pendingCloudCfg) return;
+            syncCfg = pendingCloudCfg;
+            pendingCloudCfg = null;
+            elCsyncBanner.hidden = true;
+            saveSyncCfg();
+            refreshCloudStatusText();
+            const pulled = await pullCloudIfConfigured(true);
+            showToast(pulled ? '클라우드 연결 및 최신 목록 동기화 완료' : '클라우드 동기화 연결됨');
+        });
+        document.getElementById('btn-csync-cancel').addEventListener('click', () => {
+            pendingCloudCfg = null;
+            elCsyncBanner.hidden = true;
+        });
+
         /* Refresh when returning to foreground tab on mobile */
         document.addEventListener('visibilitychange', () => {
-            if (document.visibilityState === 'visible' && prefs.autoPoll) {
-                refreshQuotes(true);
+            if (document.visibilityState === 'visible') {
+                if (prefs.autoPoll) refreshQuotes(true);
+                if (syncCfg.mode !== 'none') pullCloudIfConfigured(false);
             }
         });
         window.addEventListener('hashchange', checkIncomingHash);
 
         /* Boot */
+        refreshCloudStatusText();
         checkIncomingHash();
         renderAll();
+        loadSymbolCatalog();
         refreshQuotes(false);
+        pullCloudIfConfigured(false);
         restartPolling();
     })();
     </script>
