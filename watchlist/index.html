@@ -1086,8 +1086,10 @@
         </div>
         <form id="form-item" class="modal-body" novalidate>
             <div id="quick-add-wrap">
-                <div class="quick-chips-label">빠른 선택 (누르면 자동 입력)</div>
+                <div class="quick-chips-label">빠른 선택 · 주요 종목 (누르면 자동 입력)</div>
                 <div class="quick-chips" id="quick-chips"></div>
+                <div class="quick-chips-label" style="margin-top:9px;">빠른 선택 · 정보보안 (국내·미국·ETF)</div>
+                <div class="quick-chips" id="quick-chips-cyber"></div>
             </div>
 
             <div class="form-grid-2">
@@ -1109,6 +1111,8 @@
                     <datalist id="group-datalist">
                         <option value="국내"></option>
                         <option value="미국"></option>
+                        <option value="보안·국내"></option>
+                        <option value="보안·미국"></option>
                         <option value="ETF·지수"></option>
                         <option value="코인·원자재"></option>
                     </datalist>
@@ -1235,6 +1239,28 @@
             { symbol: 'FX_IDC:USDKRW', name: '원/달러 환율', group: '코인·원자재' },
             { symbol: 'TVC:GOLD', name: '국제 금', group: '코인·원자재' },
             { symbol: 'TVC:US10Y', name: '미 국채 10년', group: 'ETF·지수' }
+        ];
+
+        const CYBER_PRESETS = [
+            { symbol: 'KRX:053800', name: '안랩', group: '보안·국내' },
+            { symbol: 'KRX:263860', name: '지니언스', group: '보안·국내' },
+            { symbol: 'KRX:136540', name: '윈스', group: '보안·국내' },
+            { symbol: 'KRX:170790', name: '파이오링크', group: '보안·국내' },
+            { symbol: 'KRX:042510', name: '라온시큐어', group: '보안·국내' },
+            { symbol: 'KRX:150900', name: '파수', group: '보안·국내' },
+            { symbol: 'KRX:411080', name: '샌즈랩', group: '보안·국내' },
+            { symbol: 'KRX:434480', name: '모니터랩', group: '보안·국내' },
+            { symbol: 'KRX:203650', name: '드림시큐리티', group: '보안·국내' },
+            { symbol: 'NASDAQ:PANW', name: '팔로알토', group: '보안·미국' },
+            { symbol: 'NASDAQ:CRWD', name: '크라우드스트라이크', group: '보안·미국' },
+            { symbol: 'NASDAQ:FTNT', name: '포티넷', group: '보안·미국' },
+            { symbol: 'NASDAQ:ZS', name: '지스케일러', group: '보안·미국' },
+            { symbol: 'NYSE:NET', name: '클라우드플레어', group: '보안·미국' },
+            { symbol: 'NYSE:S', name: '센티넬원', group: '보안·미국' },
+            { symbol: 'NASDAQ:OKTA', name: '옥타', group: '보안·미국' },
+            { symbol: 'NASDAQ:CIBR', name: 'CIBR', group: '보안·미국' },
+            { symbol: 'AMEX:HACK', name: 'HACK', group: '보안·미국' },
+            { symbol: 'NASDAQ:BUG', name: 'BUG', group: '보안·미국' }
         ];
 
         const INTERVALS = [
@@ -1377,6 +1403,7 @@
         const elFormItem = document.getElementById('form-item');
         const elQuickWrap = document.getElementById('quick-add-wrap');
         const elQuickChips = document.getElementById('quick-chips');
+        const elQuickChipsCyber = document.getElementById('quick-chips-cyber');
         const elFExchange = document.getElementById('f-exchange');
         const elFGroup = document.getElementById('f-group');
         const elFCode = document.getElementById('f-code');
@@ -2001,7 +2028,7 @@
             });
 
             const dl = document.getElementById('group-datalist');
-            const defaults = ['국내', '미국', 'ETF·지수', '코인·원자재'];
+            const defaults = ['국내', '미국', '보안·국내', '보안·미국', 'ETF·지수', '코인·원자재'];
             const merged = Array.from(new Set([...defaults, ...counts.keys()]));
             dl.textContent = '';
             merged.forEach((g) => {
@@ -2319,9 +2346,9 @@
             showToast(`${removed.name} 삭제됨`);
         }
 
-        function renderQuickChips() {
-            elQuickChips.textContent = '';
-            QUICK_PRESETS.forEach((p) => {
+        function _appendChips(container, presets) {
+            container.textContent = '';
+            presets.forEach((p) => {
                 const chip = document.createElement('button');
                 chip.type = 'button';
                 chip.className = 'chip';
@@ -2341,8 +2368,13 @@
                     syncFieldAria(elFCode);
                     elFCode.focus();
                 });
-                elQuickChips.appendChild(chip);
+                container.appendChild(chip);
             });
+        }
+
+        function renderQuickChips() {
+            _appendChips(elQuickChips, QUICK_PRESETS);
+            _appendChips(elQuickChipsCyber, CYBER_PRESETS);
         }
 
         function openItemDialog(index) {
