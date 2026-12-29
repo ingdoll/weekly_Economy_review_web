@@ -1910,6 +1910,14 @@
 
                 // Sentiment Area Chart (0-100 scale)
                 if (data && data.chartType === 'sentiment') {
+                    if (data.current && typeof data.current === 'object') {
+                        quotesMap.set(symbol, data.current);
+                        const parentCard = slotEl.closest('.wl-card[data-symbol]');
+                        const ownerItem = items.find((it) => it.symbol === symbol);
+                        if (parentCard && ownerItem) {
+                            populateQuoteInsideCard(parentCard, ownerItem);
+                        }
+                    }
                     const allPts = Array.isArray(data.points) ? data.points : [];
                     const days = Math.max(30, Number(intervalOrRange) || 180);
                     const pts = allPts.slice(-days);
@@ -2240,6 +2248,7 @@
         let pendingCloudCfg = null;
         let quotesMap = new Map();
         let isFetching = false;
+        let pendingRefresh = false;
         let hasLoadedOnce = false;
         let openChartSymbols = new Set();
         let pollTimer = null;
@@ -3089,7 +3098,10 @@
 
         /* Polling */
         async function refreshQuotes(silent = false) {
-            if (isFetching) return;
+            if (isFetching) {
+                pendingRefresh = true;
+                return;
+            }
             if (!items.length) {
                 elStatusDot.className = 'live-dot';
                 elStatusText.textContent = '등록된 종목 없음';
@@ -3128,6 +3140,10 @@
             } finally {
                 isFetching = false;
                 elBtnRefresh.disabled = false;
+                if (pendingRefresh) {
+                    pendingRefresh = false;
+                    refreshQuotes(true);
+                }
             }
         }
 
